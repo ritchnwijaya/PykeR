@@ -8,6 +8,7 @@ import static spark.Spark.*;
 
 public class Main {
     public static void main(String[] args) {
+        staticFiles.location("/templates"); // Looks for files in src/main/resources/public
         JadeTemplateEngine engine = new JadeTemplateEngine();
 
         get("/hi", (req, res) -> "Hello!");
@@ -74,9 +75,9 @@ public class Main {
         }, new JadeTemplateEngine()
         );
 
+
         //login-signup
         HashMap<String, User> users = new HashMap<>();
-        staticFiles.location("/templates"); // Looks for files in src/main/resources/public
 
         get("/signup", (req, res) -> {
             System.out.println("GET /signup called");
