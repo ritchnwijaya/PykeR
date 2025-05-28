@@ -1,0 +1,21 @@
+doctype html
+html
+    head
+        title sign up
+        link(rel="stylesheet" href="/webdesign/styles.css")
+    body
+        div.login-box
+            h1 PykeR
+            h2 Sign up to start using
+            if error
+                p(style="color:red") #{error}
+            form(action='/signup', method = 'post')
+                label Username
+                input(type='text', name='username', placeholder='username')
+                br
+                label Password
+                input(type='password', name='password', placeholder='password')
+                button Sign Up
+            p
+                | Have an account?
+                a(href="/login") Log in
