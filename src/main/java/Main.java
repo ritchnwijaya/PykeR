@@ -11,8 +11,6 @@ public class Main {
         staticFiles.location("/templates"); // Looks for files in src/main/resources/public
         JadeTemplateEngine engine = new JadeTemplateEngine();
 
-        get("/hi", (req, res) -> "Hello!");
-
 // Route: Show form
         get("/", (req, res) -> {
             Map<String, Object> model = new HashMap<>();
@@ -90,17 +88,15 @@ public class Main {
             String username = req.queryParams("username");
             String password = req.queryParams("password");
 
-            System.out.println("POST /signup called with username: " + username + ", password: " + password);
-
-            if (users.containsKey(username)) {
+            if (UserDAO.userExists(username)) {
                 Map<String, Object> model = new HashMap<>();
-                model.put("error", "Username already exists. Try another.");
+                model.put("error", "Username already exists");
                 return new ModelAndView(model, "sign_up");
-            } else {
-                users.put(username, new User(username, password));
-                res.redirect("/login");
-                return null;
             }
+
+            UserDAO.insertUser(new User(username, password));
+            res.redirect("/login");
+            return null;
         }, new JadeTemplateEngine());
 
         get("/login",(req,res) -> {
@@ -113,7 +109,7 @@ public class Main {
             String username = req.queryParams("username");
             String password = req.queryParams("password");
 
-            User user = users.get(username);
+            User user = UserDAO.getUser(username);
 
             if (user != null && user.getPassword().equals(password)) {
                 req.session(true).attribute("user", user.getUsername());
@@ -121,7 +117,7 @@ public class Main {
                 return null;
             } else {
                 Map<String, Object> model = new HashMap<>();
-                model.put("error", "Invalid login. Please try again.");
+                model.put("error", "Invalid login. Try again.");
                 return new ModelAndView(model, "login");
             }
         }, new JadeTemplateEngine());
