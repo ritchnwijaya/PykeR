@@ -39,7 +39,7 @@ html
                   td #{t.type}
                   td #{t.amount} $
                   td #{t.category}
-                  td #{t.description}
+                  td #{t.name}
                   td
                     a(href="/edit?id=#{t.id}") Edit
                     a(href="/delete?id=#{t.id}") Delete
@@ -52,6 +52,6 @@ html
               option(value="expense") Expense
             input(type="number", step="0.01", name="amount", placeholder="Amount")
             input(type="text", name="category", placeholder="Category")
-            input(type="text", name="description", placeholder="Description")
+            input(type="text", name="name", placeholder="Description")
 
             button(type="submit") Add

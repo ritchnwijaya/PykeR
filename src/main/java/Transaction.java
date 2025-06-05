@@ -10,7 +10,7 @@ public class Transaction {
     private String category;  // extra class with categories?
     private LocalDate date;
 
-    public Transaction(String description, double amount, String type, String category, LocalDate date) {
+    public Transaction(String name, double amount, String type, String category, LocalDate date) {
         this.name = name;
         this.amount = amount;
         this.type = type;

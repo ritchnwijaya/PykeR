@@ -43,39 +43,6 @@ public class Main {
             return new ModelAndView(model, "budget_result");
         }, new JadeTemplateEngine());
 
-        /* staticFiles.location("src/main/resources/webdesign");
-        //this u change to your folder“ // Looks for files in src/main/resources/public
-
-                // Route: Show login page
-                get("/", (req, res) -> {
-                    res.redirect("index.html");
-                    return null;
-                });
-
-
-        get("/",
-                (req, res) -> {
-                    return "hello world";
-                }
-        );
-
-        // pattern
-        get("/", (req, res) -> {
-            Map<String, Object> model = new HashMap<>();
-            model.put("example", "value");
-            return new ModelAndView(model, "template_name"); // no .jade
-        }, new JadeTemplateEngine());
-        */
-
-        get("/clock",
-                (req, res) -> {
-                long t = System.currentTimeMillis();
-                Map<String, Object> model = new HashMap<>();
-                model.put("time", t);
-                ModelAndView modelAndView = new ModelAndView(model, "clock");
-                return modelAndView;
-        }, new JadeTemplateEngine()
-        );
 
 
         //login-signup
@@ -133,12 +100,14 @@ public class Main {
                 return null;
             }
 
+            int userId = user.getId();
+
             Map<String, Object> model = new HashMap<>();
             model.put("user", user.getUsername()); // Display username in the dashboard
-            model.put("income", transactionManager.getTotalIncome());
-            model.put("expense", transactionManager.getTotalExpense());
-            model.put("balance", transactionManager.getBalance());
-            model.put("transactions", transactionManager.getAllTransactions());
+            model.put("income", transactionManager.getTotalIncome(userId));
+            model.put("expense", transactionManager.getTotalExpense(userId));
+            model.put("balance", transactionManager.getBalance(userId));
+            model.put("transactions", transactionManager.getAllTransactions(userId));
 
             return new ModelAndView(model, "dashboard");
         }, new JadeTemplateEngine());
@@ -159,7 +128,6 @@ public class Main {
             Transaction t = new Transaction(name, amount, type, category, date);
             TransactionDAO.insertTransaction(t, user.getId());  // Now passes user ID
 
-            transactionManager.addTransaction(t);
 
             res.redirect("/dashboard");
             return null;
