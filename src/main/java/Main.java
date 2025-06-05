@@ -1,12 +1,16 @@
 import spark.ModelAndView;
 import spark.template.jade.JadeTemplateEngine;
 
+import java.time.LocalDate;
 import java.util.Map;
 import java.util.HashMap;
 
 import static spark.Spark.*;
 
 public class Main {
+
+    public static TransactionManager transactionManager = new TransactionManager();
+
     public static void main(String[] args) {
         staticFiles.location("/templates"); // Looks for files in src/main/resources/public
         JadeTemplateEngine engine = new JadeTemplateEngine();
@@ -112,7 +116,7 @@ public class Main {
             User user = UserDAO.getUser(username);
 
             if (user != null && user.getPassword().equals(password)) {
-                req.session(true).attribute("user", user.getUsername());
+                req.session(true).attribute("user", user);  // Store whole User object
                 res.redirect("/dashboard");
                 return null;
             } else {
@@ -122,5 +126,43 @@ public class Main {
             }
         }, new JadeTemplateEngine());
 
+        get("/dashboard", (req, res) -> {
+            User user = req.session().attribute("user");
+            if (user == null) {
+                res.redirect("/login");
+                return null;
+            }
+
+            Map<String, Object> model = new HashMap<>();
+            model.put("user", user.getUsername()); // Display username in the dashboard
+            model.put("income", transactionManager.getTotalIncome());
+            model.put("expense", transactionManager.getTotalExpense());
+            model.put("balance", transactionManager.getBalance());
+            model.put("transactions", transactionManager.getAllTransactions());
+
+            return new ModelAndView(model, "dashboard");
+        }, new JadeTemplateEngine());
+
+        post("/transaction/add", (req, res) -> {
+            User user = req.session().attribute("user");
+            if (user == null) {
+                res.redirect("/login");
+                return null;
+            }
+
+            String name = req.queryParams("name");
+            double amount = Double.parseDouble(req.queryParams("amount"));
+            String type = req.queryParams("type");
+            String category = req.queryParams("category");
+            LocalDate date = LocalDate.parse(req.queryParams("date"));
+
+            Transaction t = new Transaction(name, amount, type, category, date);
+            TransactionDAO.insertTransaction(t, user.getId());  // Now passes user ID
+
+            transactionManager.addTransaction(t);
+
+            res.redirect("/dashboard");
+            return null;
+        });
     }
 }

@@ -32,7 +32,7 @@ public class UserDAO {
     }
 
     public static User getUser(String username) {
-        String sql = "SELECT username, password FROM users WHERE username = ?";
+        String sql = "SELECT id, username, password FROM users WHERE username = ?";
         try (Connection conn = DButil.getConnection();
              // A PreparedStatement lets you insert variables safely into SQL.
              PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -45,7 +45,11 @@ public class UserDAO {
             if (rs.next()) {
                 //returns true if there is a row (=user was found).
                 //returns false = username doesn’t exist in the table
-                return new User(rs.getString("username"), rs.getString("password"));
+                return new User(
+                        rs.getInt("id"),
+                        rs.getString("username"),
+                        rs.getString("password")
+                );
             }
         } catch (Exception e) {
             e.printStackTrace();

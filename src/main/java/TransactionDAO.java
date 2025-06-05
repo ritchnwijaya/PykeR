@@ -1,0 +1,73 @@
+import java.sql.*;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+public class TransactionDAO {
+
+    // Insert a transaction for a given user
+    public static void insertTransaction(Transaction transaction, int userId) {
+        String sql = "INSERT INTO transactions (user_id, name, amount, type, category, date) VALUES (?, ?, ?, ?, ?, ?)";
+
+        try (Connection conn = DButil.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, userId);
+            stmt.setString(2, transaction.getName());
+            stmt.setDouble(3, transaction.getAmount());
+            stmt.setString(4, transaction.getType());
+            stmt.setString(5, transaction.getCategory());
+            stmt.setDate(6, Date.valueOf(transaction.getDate()));
+
+            stmt.executeUpdate();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Fetch all transactions for a given user
+    public static List<Transaction> getTransactionsByUser(int userId) {
+        String sql = "SELECT id, name, amount, type, category, date FROM transactions WHERE user_id = ?";
+        List<Transaction> transactions = new ArrayList<>();
+
+        try (Connection conn = DButil.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, userId);
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                Transaction t = new Transaction(
+                        rs.getString("name"),
+                        rs.getDouble("amount"),
+                        rs.getString("type"),
+                        rs.getString("category"),
+                        rs.getDate("date").toLocalDate()
+                );
+                t.setId(rs.getInt("id"));
+                transactions.add(t);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return transactions;
+    }
+
+    // Optionally: delete a transaction
+    public static void deleteTransaction(int transactionId) {
+        String sql = "DELETE FROM transactions WHERE id = ?";
+
+        try (Connection conn = DButil.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, transactionId);
+            stmt.executeUpdate();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}

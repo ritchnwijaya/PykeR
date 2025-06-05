@@ -1,0 +1,63 @@
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+
+header {
+    display: flex;
+    justify-content: space-between; /* Puts one item on the left and one on the right */
+    align-items: center;            /* Vertically center them */
+    padding: 10px 20px;
+    background-color: green;      /* Optional: background color */
+    border-bottom: 1px solid blue;  /* Optional: border at the bottom */
+}
+
+
+.grid-container {
+    display: grid;
+    width: 100%;
+    height: 90%;
+
+    box-sizing: border-box;
+    grid-template-areas:
+    "income income expense expense balance balance"
+    "chart chart table table table table"
+    "chart chart table table table table";
+    grid-template-rows: 150px 300px auto;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    background-color: black;
+    padding: 10px;
+}
+
+.grid-container > div {
+    background-color: white;
+    color: #000;
+    text-align: center;
+    justify-content: center;
+    min-height: 100%;
+    overflow: hidden;
+}
+
+.item1 {
+    grid-area: income;
+}
+
+.item2 {
+    grid-area: expense;
+}
+
+.item3 {
+    grid-area: balance;
+}
+
+.item4 {
+    grid-area: chart;
+}
+
+.item5{
+    grid-area: table;
+}

@@ -1,0 +1,57 @@
+doctype html
+html
+  head
+    title Dashboard
+    link(rel="stylesheet" href="/design/transaction.css")
+  body
+    header
+      h1 Hello #{user}!
+      h1 Pyker
+
+    .grid-container
+      .item1 Income: #{income}
+      .item2 Expense: #{expense}
+      .item3 Balance: #{balance}
+      .item4 Chart
+      .item5
+        | Transaction
+        div
+          h2 transactions
+        div
+          // for the add/delete
+        div
+          // for the details
+          table
+            thead
+              tr
+                th ID
+                th Date
+                th Type
+                th Amount
+                th Category
+                th Notes
+                th Actions
+            tbody
+              each t in transactions
+                tr
+                  td #{t.id}
+                  td #{t.date}
+                  td #{t.type}
+                  td #{t.amount} $
+                  td #{t.category}
+                  td #{t.description}
+                  td
+                    a(href="/edit?id=#{t.id}") Edit
+                    a(href="/delete?id=#{t.id}") Delete
+
+          h2 Add New Transaction
+          form(action="/transaction/add", method="post")
+            input(type="date", name="date")
+            select(name="type")
+              option(value="income") Income
+              option(value="expense") Expense
+            input(type="number", step="0.01", name="amount", placeholder="Amount")
+            input(type="text", name="category", placeholder="Category")
+            input(type="text", name="description", placeholder="Description")
+
+            button(type="submit") Add
