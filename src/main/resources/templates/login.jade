@@ -2,7 +2,7 @@ doctype html
 html
     head
         title Login
-        link(rel="stylesheet", href="styles.css")
+        link(rel="stylesheet", href="/design/styles.css")
     body
         div.login-box
 
@@ -13,9 +13,12 @@ html
 
             form(action="/login", method="post")
                 label Username:
-                input(type="text", name="username")
+                input(type="text", name="username", placeholder='username')
                 br
                 label Password:
-                input(type="password", name="password")
+                input(type="password", name="password", placeholder='password')
                 br
                 button(type="submit") Login
+            p
+                | Don't Have an account?
+                a(href="/signup") Sign Up here
