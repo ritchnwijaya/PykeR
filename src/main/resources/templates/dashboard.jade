@@ -32,9 +32,9 @@ html
                 th Notes
                 th Actions
             tbody
-              each t in transactions
+              each t,i in transactions
                 tr
-                  td #{t.id}
+                  td #{i+1}
                   td #{t.date}
                   td #{t.type}
                   td #{t.amount} $
