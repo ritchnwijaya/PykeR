@@ -1,5 +1,7 @@
-import java.time.LocalDate;
-import java.util.*;
+package model;
+
+import java.util.List;
+import dao.TransactionDAO;
 
 public class TransactionManager {
 
