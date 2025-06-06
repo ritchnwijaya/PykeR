@@ -11,7 +11,6 @@ import static spark.Spark.*;
 public class Authroutes {
     public static void setUp(){
             //login-signup
-            HashMap<String, User> users = new HashMap<>();
 
             get("/signup", (req, res) -> {
                 System.out.println("GET /signup called");
