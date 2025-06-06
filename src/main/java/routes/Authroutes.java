@@ -57,6 +57,15 @@ public class Authroutes {
                     return new ModelAndView(model, "login");
                 }
             }, new JadeTemplateEngine());
+
+
+            get("/logout", (req, res) -> {
+                req.session().invalidate(); // Ends the session
+                res.redirect("/login");     // Redirects to login page
+                return null;
+            });
+
+
     }
 
 }
