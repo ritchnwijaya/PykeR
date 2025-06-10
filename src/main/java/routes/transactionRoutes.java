@@ -54,5 +54,21 @@ public class transactionRoutes {
             res.redirect("/dashboard");
             return null;
         });
+
+        post("/transaction/delete", (req, res) -> {
+            User user = req.session().attribute("user");
+            if (user == null) {
+                res.redirect("/login");
+                return null;
+            }
+
+            int transactionId = Integer.parseInt(req.queryParams("transactionId"));
+            int userId = user.getId();
+
+            TransactionDAO.deleteTransactionByUser(transactionId, userId);
+
+            res.redirect("/dashboard");
+            return null;
+        });
     }
 }

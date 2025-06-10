@@ -62,17 +62,17 @@ public class TransactionDAO {
     }
 
     // Optionally: delete a transaction
-    public static void deleteTransaction(int transactionId) {
-        String sql = "DELETE FROM transactions WHERE id = ?";
 
+    public static void deleteTransactionByUser(int transactionsId, int userId) {
+        String sql = "DELETE FROM transactions WHERE id = ? and user_id = ?";
         try (Connection conn = DButil.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-            stmt.setInt(1, transactionId);
+        PreparedStatement stmt = conn.prepareStatement(sql)){
+            stmt.setInt(1, transactionsId);
+            stmt.setInt(2, userId);
             stmt.executeUpdate();
-
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
+
 }

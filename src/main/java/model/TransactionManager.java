@@ -5,10 +5,6 @@ import dao.TransactionDAO;
 
 public class TransactionManager {
 
-    public void addTransaction(Transaction t, int userId) {
-        TransactionDAO.insertTransaction(t, userId);
-    }
-
     public List<Transaction> getAllTransactions(int userId) {
         return TransactionDAO.getTransactionsByUser(userId);
     }
@@ -31,16 +27,7 @@ public class TransactionManager {
             t.setDate(newDate);
         }
     }
-
-    public void deleteTransaction(int id) {
-        Transaction t = getById(id);
-        if (t != null) {
-            transactions.remove(t);
-        }
-        for (int i = 0; i < transactions.size(); i++) {
-            transactions.get(i).setId(i + 1);
-        }
-    }*/
+*/
 
     public double getTotalIncome(int userID) {
         double income = 0;

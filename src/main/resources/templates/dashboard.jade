@@ -43,7 +43,9 @@ html
                   td #{t.name}
                   td
                     a(href="/edit?id=#{t.id}") Edit
-                    a(href="/delete?id=#{t.id}") Delete
+                    form(action="/transaction/delete", method="post", style="display:inline")
+                      input(type="hidden", name="transactionId", value=t.id)
+                      button(type="submit") Delete
 
           h2 Add New Transaction
           form(action="/transaction/add", method="post")
