@@ -15,7 +15,7 @@ import static spark.Spark.*;
 
 public class transactionRoutes {
     public static void setUp(TransactionManager transactionManager){
-        get("/dashboard", (req, res) -> {
+        /* get("/dashboard", (req, res) -> {
             User user = req.session().attribute("user");
             if (user == null) {
                 res.redirect("/login");
@@ -33,6 +33,47 @@ public class transactionRoutes {
 
             return new ModelAndView(model, "dashboard");
         }, new JadeTemplateEngine());
+
+         */
+
+        get("/dashboard", (req, res) -> {
+            User user = req.session().attribute("user");
+            if (user == null) {
+                res.redirect("/login");
+                return null;
+            }
+
+            int userId = user.getId();
+
+            // Pagination logic
+            int pageSize = 10;
+            int page = 1;
+            String pageParam = req.queryParams("page");
+            if (pageParam != null) {
+                try {
+                    page = Integer.parseInt(pageParam);
+                    if (page < 1) page = 1;
+                } catch (NumberFormatException ignored) {}
+            }
+            int offset = (page - 1) * pageSize;
+
+            // Fetch paginated transactions
+            var transactions = TransactionDAO.getTransactionsByPage(userId, pageSize, offset);
+            int totalCount = TransactionDAO.countTransactionsByUser(userId);
+            int totalPages = (int) Math.ceil((double) totalCount / pageSize);
+
+            Map<String, Object> model = new HashMap<>();
+            model.put("user", user.getUsername());
+            model.put("income", transactionManager.getTotalIncome(userId));
+            model.put("expense", transactionManager.getTotalExpense(userId));
+            model.put("balance", transactionManager.getBalance(userId));
+            model.put("transactions", transactions);
+            model.put("page", page);
+            model.put("totalPages", totalPages);
+
+            return new ModelAndView(model, "dashboard");
+        }, new JadeTemplateEngine());
+
 
         post("/transaction/add", (req, res) -> {
             User user = req.session().attribute("user");

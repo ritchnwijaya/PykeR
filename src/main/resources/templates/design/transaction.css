@@ -6,16 +6,6 @@ html, body {
 }
 
 
-header {
-    display: flex;
-    justify-content: space-between; /* Puts one item on the left and one on the right */
-    align-items: center;            /* Vertically center them */
-    padding: 10px 20px;
-    background-color: green;      /* Optional: background color */
-    border-bottom: 1px solid blue;  /* Optional: border at the bottom */
-}
-
-
 .grid-container {
     display: grid;
     width: 100%;
@@ -60,4 +50,89 @@ header {
 
 .item5{
     grid-area: table;
+
 }
+
+.pagination {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.pagination a,
+.pagination span {
+    padding: 0.4rem 0.8rem;
+    border-radius: 5px;
+    text-decoration: none;
+    background-color: #f2f2f2;
+    color: #000;
+    font-weight: bold;
+}
+
+.page-active {
+    background-color: #333;
+    color: white;
+}
+
+.item5 table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    table-layout: fixed;
+    background-color: #fff;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
+    margin-top: 1rem;
+}
+
+.item5 thead {
+    background-color: #f3f4f6;
+    color: #1f2937;
+    text-align: left;
+    font-weight: 600;
+}
+
+.item5 th,
+.item5 td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: center;
+}
+
+.item5 tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.item5 tbody tr:hover {
+    background-color: #f0f4f8;
+    transition: background-color 0.2s ease;
+}
+
+.item5 td:last-child {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.item5 a.button-link,
+.item5 button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+    border: none;
+    border-radius: 0.375rem;
+    background-color: #3b82f6;
+    color: white;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.item5 a.button-link:hover,
+.item5 button:hover {
+    background-color: #2563eb;
+}
+

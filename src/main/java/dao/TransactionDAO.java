@@ -75,4 +75,59 @@ public class TransactionDAO {
         }
     }
 
+    // Get paginated transactions for a user
+    public static List<Transaction> getTransactionsByPage(int userId, int limit, int offset) {
+        String sql = "SELECT id, name, amount, type, category, date FROM transactions WHERE user_id = ? ORDER BY date DESC LIMIT ? OFFSET ?";
+        List<Transaction> transactions = new ArrayList<>();
+
+        try (Connection conn = DButil.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, userId);
+            stmt.setInt(2, limit);
+            stmt.setInt(3, offset);
+
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                Transaction t = new Transaction(
+                        rs.getString("name"),
+                        rs.getDouble("amount"),
+                        rs.getString("type"),
+                        rs.getString("category"),
+                        rs.getDate("date").toLocalDate()
+                );
+                t.setId(rs.getInt("id"));
+                transactions.add(t);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return transactions;
+    }
+
+    // Count total transactions for a user
+    public static int countTransactionsByUser(int userId) {
+        String sql = "SELECT COUNT(*) FROM transactions WHERE user_id = ?";
+
+        try (Connection conn = DButil.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, userId);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return 0;
+    }
+
+
+
 }
