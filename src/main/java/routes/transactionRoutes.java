@@ -111,5 +111,28 @@ public class transactionRoutes {
             res.redirect("/dashboard");
             return null;
         });
+
+        post("/transaction/edit", (req, res) -> {
+            User user = req.session().attribute("user");
+            if (user == null) {
+                res.redirect("/login");
+                return null;
+            }
+
+            int id = Integer.parseInt(req.queryParams("id"));
+            String name = req.queryParams("name");
+            double amount = Double.parseDouble(req.queryParams("amount"));
+            String type = req.queryParams("type");
+            String category = req.queryParams("category");
+            LocalDate date = LocalDate.parse(req.queryParams("date"));
+
+            Transaction updated = new Transaction(name, amount, type, category, date);
+            updated.setId(id);
+
+            TransactionDAO.updateTransaction(updated, user.getId());
+            res.redirect("/dashboard");
+            return null;
+        });
+
     }
 }

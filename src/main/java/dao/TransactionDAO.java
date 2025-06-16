@@ -33,7 +33,7 @@ public class TransactionDAO {
 
     // Fetch all transactions for a given user
     public static List<Transaction> getTransactionsByUser(int userId) {
-        String sql = "SELECT id, name, amount, type, category, date FROM transactions WHERE user_id = ?";
+        String sql = "SELECT id, name, amount, type, category, date FROM transactions WHERE user_id = ? ORDER BY date DESC";
         List<Transaction> transactions = new ArrayList<>();
 
         try (Connection conn = DButil.getConnection();
@@ -126,6 +126,26 @@ public class TransactionDAO {
         }
 
         return 0;
+    }
+
+    public static void updateTransaction(Transaction transaction, int userId) {
+        String sql = "UPDATE transactions SET name = ?, amount = ?, type = ?, category = ?, date = ? WHERE id = ? AND user_id = ?";
+        try (Connection conn = DButil.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, transaction.getName());
+            stmt.setDouble(2, transaction.getAmount());
+            stmt.setString(3, transaction.getType());
+            stmt.setString(4, transaction.getCategory());
+            stmt.setDate(5, java.sql.Date.valueOf(transaction.getDate()));
+            stmt.setInt(6, transaction.getId());
+            stmt.setInt(7, userId);
+
+            stmt.executeUpdate();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
 

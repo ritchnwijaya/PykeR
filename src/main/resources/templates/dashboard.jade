@@ -55,7 +55,7 @@ html
                   td #{t.category}
                   td #{t.name}
                   td
-                    a(href="/edit?id=#{t.id}") Edit
+                    a(href="#", onclick="openEditModal(#{t.id}, '#{t.name}', #{t.amount}, '#{t.type}', '#{t.category}', '#{t.date}')") Edit
                     form(action="/transaction/delete", method="post", style="display:inline")
                       input(type="hidden", name="transactionId", value=t.id)
                       button(type="submit") Delete
@@ -87,3 +87,45 @@ html
             input(type="text", name="name", placeholder="Description")
 
             button(type="submit") Add
+
+            //- Edit Transaction Modal
+          div.modalWindow_container(id="modalEdit")
+            div.modalWindow
+              h2 Edit Transaction
+              form(action="/transaction/edit", method="post")
+                input(type="hidden", id="editId", name="id")
+                input(type="text", id="editName", name="name")
+                input(type="number", step="0.01", id="editAmount", name="amount")
+                select(id="editType", name="type")
+                  option(value="income") Income
+                  option(value="expense") Expense
+                select(id="editCategory", name="category")
+                  option(value="Food") Food
+                  option(value="Fun") Fun
+                input(type="date", id="editDate", name="date")
+                button(type="submit") Save
+
+script.
+  function showModal(id){
+    var container = document.getElementById(id);
+    var box = container.querySelector('.modalWindow');
+    box.style.transition = 'none';
+    box.style.transform = 'scale(0,0)';
+    requestAnimationFrame(function(){
+      box.style.transition = 'all 0.5s ease';
+      box.style.transform = 'scale(1,1)';
+    });
+    container.style.pointerEvents = 'auto';
+    container.style.opacity = 1;
+  }
+
+
+  function openEditModal(id, name, amount, type, category, date) {
+    document.getElementById('editId').value = id;
+    document.getElementById('editName').value = name;
+    document.getElementById('editAmount').value = amount;
+    document.getElementById('editType').value = type;
+    document.getElementById('editCategory').value = category;
+    document.getElementById('editDate').value = date;
+    showModal('modalEdit');
+  }
