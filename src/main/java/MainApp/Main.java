@@ -5,6 +5,7 @@ import routes.transactionRoutes;
 import spark.ModelAndView;
 import spark.template.jade.JadeTemplateEngine;
 import model.TransactionManager;
+import routes.ChartRoutes;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -20,6 +21,7 @@ public class Main {
 
         Authroutes.setUp();
         transactionRoutes.setUp(transactionManager);
+        ChartRoutes.setUp();
 
 // Route: Show form
         get("/", (req, res) -> {

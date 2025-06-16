@@ -5,6 +5,7 @@ html
     <!-- link(rel="stylesheet", href="/styles.css")-->
     link(rel="stylesheet" href="/design/transaction.css")
     link(rel="stylesheet" href="/design/styles.css")
+    a.button(href="/charts")
   body
     //- header-one
     header#header-one
@@ -26,7 +27,9 @@ html
       .item1 Income: #{income}
       .item2 Expense: #{expense}
       .item3 Balance: #{balance}
-      .item4 Chart
+      .item4
+        h2 Budget Charts
+        a.button(href="/charts", style="display:inline-block;margin-top:10px;") View Charts
       .item5
         | Transaction
         div
