@@ -57,8 +57,8 @@ public class UnitTest {
 
 
         //test 5 = updating / editing a transaction
-        Transaction updateTest = new Transaction("Coffee", 3, "expense", "Food", date);
-        TransactionDAO.insertTransaction(updateTest, userId);
+        //Transaction updateTest = new Transaction("Coffee", 3, "expense", "Food", date);
+        //TransactionDAO.insertTransaction(updateTest, userId);
 
         List<Transaction> transaction_List = TransactionDAO.getTransactionsByUser(userId);
         Transaction testToUpdate = transaction_List.get(0);

@@ -3,7 +3,10 @@ package routes;
 
 import spark.ModelAndView;
 import spark.template.jade.JadeTemplateEngine;
+
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import model.User;
 import model.TransactionManager;
@@ -45,22 +48,8 @@ public class transactionRoutes {
 
             int userId = user.getId();
 
-            // Pagination logic
-            int pageSize = 10;
-            int page = 1;
-            String pageParam = req.queryParams("page");
-            if (pageParam != null) {
-                try {
-                    page = Integer.parseInt(pageParam);
-                    if (page < 1) page = 1;
-                } catch (NumberFormatException ignored) {}
-            }
-            int offset = (page - 1) * pageSize;
+            List<Transaction> transactions = TransactionDAO.getTransactionsByUser(userId);
 
-            // Fetch paginated transactions
-            var transactions = TransactionDAO.getTransactionsByPage(userId, pageSize, offset);
-            int totalCount = TransactionDAO.countTransactionsByUser(userId);
-            int totalPages = (int) Math.ceil((double) totalCount / pageSize);
 
             Map<String, Object> model = new HashMap<>();
             model.put("user", user.getUsername());
@@ -68,8 +57,6 @@ public class transactionRoutes {
             model.put("expense", transactionManager.getTotalExpense(userId));
             model.put("balance", transactionManager.getBalance(userId));
             model.put("transactions", transactions);
-            model.put("page", page);
-            model.put("totalPages", totalPages);
 
             return new ModelAndView(model, "dashboard");
         }, new JadeTemplateEngine());
@@ -133,6 +120,53 @@ public class transactionRoutes {
             res.redirect("/dashboard");
             return null;
         });
+
+        get("/transaction/filter", (req, res) -> {
+            User user = req.session().attribute("user");
+            if (user == null) {
+                res.redirect("/login");
+                return null;
+            }
+            int userId = user.getId();
+
+            List<Transaction> transactions = TransactionDAO.getTransactionsByUser(userId);
+
+            String category = req.queryParams("category");
+            String year = req.queryParams("year");
+            String month = req.queryParams("month");
+
+            List<Transaction> filtered = new ArrayList<>();
+
+            for (Transaction t : transactions) {
+                boolean matchesCategory = category.equals("none") || t.getCategory().equals(category);
+                boolean matchesYear = year.equals("none") || String.valueOf(t.getDate().getYear()).equals(year);
+                boolean matchesMonth = true;
+
+                if (!month.equals("none")) {
+                    String[] parts = t.getDate().toString().split("-"); //YYYY-MM-DD
+                    if (parts.length >= 2) {
+                        String monthPart = parts[1]; // MM
+                        String formattedMonth = String.format("%02d", Integer.parseInt(month));
+                        matchesMonth = monthPart.equals(formattedMonth);
+                    } else {
+                        matchesMonth = false;
+                    }
+                }
+
+                if (matchesCategory && matchesYear && matchesMonth) {
+                    filtered.add(t);
+                }
+            }
+
+            Map<String, Object> model = new HashMap<>();
+            model.put("transactions", filtered);
+            model.put("selectedCategory", category);
+            if (year != null) model.put("selectedYear", year);
+            if (month != null) model.put("selectedMonth", month);
+
+            return new ModelAndView(model, "dashboard");
+        }, new JadeTemplateEngine());
+
 
     }
 }
