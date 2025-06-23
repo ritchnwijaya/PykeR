@@ -3,10 +3,12 @@ package routes;
 import spark.ModelAndView;
 import spark.template.jade.JadeTemplateEngine;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import model.User;
 import dao.TransactionDAO;
 import model.Transaction;
-import model.User;
+import model.TransactionManager;
 import static spark.Spark.*;
 import java.time.format.TextStyle;
 import java.util.*;
@@ -15,7 +17,80 @@ import java.util.Locale;
 
 public class ChartRoutes {
 
-    public static void setUp(){
+    public static void setUp(TransactionManager transactionManager){
+
+        get("/dashboardmain", (req, res) -> {
+            User user = req.session().attribute("user");
+            if (user == null) {
+                res.redirect("/login");
+                return null;
+            }
+
+            int userId = user.getId();
+
+            List<Transaction> transactions = TransactionDAO.getTransactionsByUser(userId);
+
+
+            Map<String, Object> model = new HashMap<>();
+            model.put("user", user.getUsername());
+            model.put("income", transactionManager.getTotalIncome(userId));
+            model.put("expense", transactionManager.getTotalExpense(userId));
+            model.put("balance", transactionManager.getBalance(userId));
+            model.put("selectedYear", "-");
+            model.put("selectedMonth", "-");
+
+            return new ModelAndView(model, "dashboardmain");
+        }, new JadeTemplateEngine());
+
+
+        get("/dashboardmain/filter", (req, res) -> {
+            User user = req.session().attribute("user");
+            if (user == null) {
+                res.redirect("/login");
+                return null;
+            }
+            int userId = user.getId();
+            String year = req.queryParams("year");
+            String month = req.queryParams("month");
+
+
+            List<Transaction> filtered = TransactionManager.getFilteredTransactions(userId, year, month);
+
+            double filteredIncome = 0;
+            double filteredExpense = 0;
+
+            for (Transaction t : filtered) {
+                if (t.getType().equals("income")) {
+                    filteredIncome += t.getAmount();
+                } else if (t.getType().equals("expense")) {
+                    filteredExpense += t.getAmount();
+                }
+            }
+
+            double filteredBalance = filteredIncome - filteredExpense;
+
+            Map<String, Object> model = new HashMap<>();
+            model.put("transactions", filtered);
+            model.put("user", user.getUsername());
+            model.put("income", filteredIncome);
+            model.put("expense", filteredExpense);
+            model.put("balance", filteredBalance);
+            if (year != null) model.put("selectedYear", year);
+            if (month != null && !month.equals("none")) {
+                model.put("selectedMonth", month);
+            } else {
+                model.put("selectedMonth", "-");
+            }
+
+            return new ModelAndView(model, "dashboardmain");
+        }, new JadeTemplateEngine());
+
+
+
+
+
+
+
 
         get("/charts", (req, res) -> {
             User user = req.session().attribute("user");

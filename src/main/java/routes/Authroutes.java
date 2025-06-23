@@ -48,7 +48,7 @@ public class Authroutes {
 
                 if (user != null && user.getPassword().equals(password)) {
                     req.session(true).attribute("user", user);  // Store whole User object
-                    res.redirect("/dashboard");
+                    res.redirect("/dashboardmain");
                     return null;
                 } else {
                     Map<String, Object> model = new HashMap<>();

@@ -18,26 +18,6 @@ import static spark.Spark.*;
 
 public class transactionRoutes {
     public static void setUp(TransactionManager transactionManager){
-        /* get("/dashboard", (req, res) -> {
-            User user = req.session().attribute("user");
-            if (user == null) {
-                res.redirect("/login");
-                return null;
-            }
-
-            int userId = user.getId();
-
-            Map<String, Object> model = new HashMap<>();
-            model.put("user", user.getUsername()); // Display username in the dashboard
-            model.put("income", transactionManager.getTotalIncome(userId));
-            model.put("expense", transactionManager.getTotalExpense(userId));
-            model.put("balance", transactionManager.getBalance(userId));
-            model.put("transactions", transactionManager.getAllTransactions(userId));
-
-            return new ModelAndView(model, "dashboard");
-        }, new JadeTemplateEngine());
-
-         */
 
         get("/dashboard", (req, res) -> {
             User user = req.session().attribute("user");
@@ -128,35 +108,12 @@ public class transactionRoutes {
                 return null;
             }
             int userId = user.getId();
-
-            List<Transaction> transactions = TransactionDAO.getTransactionsByUser(userId);
-
             String category = req.queryParams("category");
             String year = req.queryParams("year");
             String month = req.queryParams("month");
 
-            List<Transaction> filtered = new ArrayList<>();
+            List<Transaction> filtered = TransactionManager.getFilteredTransactions(userId, category, year, month);
 
-            for (Transaction t : transactions) {
-                boolean matchesCategory = category.equals("none") || t.getCategory().equals(category);
-                boolean matchesYear = year.equals("none") || String.valueOf(t.getDate().getYear()).equals(year);
-                boolean matchesMonth = true;
-
-                if (!month.equals("none")) {
-                    String[] parts = t.getDate().toString().split("-"); //YYYY-MM-DD
-                    if (parts.length >= 2) {
-                        String monthPart = parts[1]; // MM
-                        String formattedMonth = String.format("%02d", Integer.parseInt(month));
-                        matchesMonth = monthPart.equals(formattedMonth);
-                    } else {
-                        matchesMonth = false;
-                    }
-                }
-
-                if (matchesCategory && matchesYear && matchesMonth) {
-                    filtered.add(t);
-                }
-            }
 
             Map<String, Object> model = new HashMap<>();
             model.put("transactions", filtered);

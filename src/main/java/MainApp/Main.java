@@ -21,7 +21,7 @@ public class Main {
 
         Authroutes.setUp();
         transactionRoutes.setUp(transactionManager);
-        ChartRoutes.setUp();
+        ChartRoutes.setUp(transactionManager);
 
 // Route: Show form
         get("/", (req, res) -> {

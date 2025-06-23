@@ -1,5 +1,6 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.List;
 import dao.TransactionDAO;
 
@@ -52,5 +53,51 @@ public class TransactionManager {
     public double getBalance(int userID) {
         return getTotalIncome(userID) - getTotalExpense(userID);
     }
+
+    public static List<Transaction> getFilteredTransactions(int userId, String category, String year, String month) {
+        List<Transaction> all = TransactionDAO.getTransactionsByUser(userId);
+        List<Transaction> filtered = new ArrayList<>();
+
+        for (Transaction t : all) {
+            boolean matchesCategory = category.equals("none") || t.getCategory().equals(category);
+            boolean matchesYear = year.equals("none") || String.valueOf(t.getDate().getYear()).equals(year);
+            boolean matchesMonth = true;
+
+            if (!month.equals("none")) {
+                String formattedMonth = String.format("%02d", Integer.parseInt(month));
+                String monthPart = t.getDate().toString().split("-")[1]; // MM
+                matchesMonth = formattedMonth.equals(monthPart);
+            }
+
+            if (matchesCategory && matchesYear && matchesMonth) {
+                filtered.add(t);
+            }
+        }
+
+        return filtered;
+    }
+
+    public static List<Transaction> getFilteredTransactions(int userId, String year, String month) {
+        List<Transaction> all = TransactionDAO.getTransactionsByUser(userId);
+        List<Transaction> filtered = new ArrayList<>();
+
+        for (Transaction t : all) {
+            boolean matchesYear = year.equals("none") || String.valueOf(t.getDate().getYear()).equals(year);
+            boolean matchesMonth = true;
+
+            if (!month.equals("none")) {
+                String formattedMonth = String.format("%02d", Integer.parseInt(month));
+                String monthPart = t.getDate().toString().split("-")[1]; // MM
+                matchesMonth = formattedMonth.equals(monthPart);
+            }
+
+            if (matchesYear && matchesMonth) {
+                filtered.add(t);
+            }
+        }
+
+        return filtered;
+    }
+
 }
 
