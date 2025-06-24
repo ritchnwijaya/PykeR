@@ -9,14 +9,21 @@ body {
       background-color:  #0a0a0a;
     }
 
+strong{
+    font-size: 20px;
+    margin-left: 10px;
+}
+
 .navbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 1.35rem 2rem;
       background-color: #0a0a0a;
-      border-bottom: 2px dashed #171717;
+      border-bottom: 2px solid #171717;
       position: relative;
+      margin-bottom: 45px;
+
 }
 
 .center-links {
@@ -64,14 +71,13 @@ li a:hover {
 /* Top */
 .top{
     display: flex;
-    padding-top: 20px;
+    padding: 20px;
     align-items: center;
 }
 
 .words{
     margin-left: 50px;
     line-height: 1.5;
-
 }
 
 .filter {
@@ -79,27 +85,35 @@ li a:hover {
   align-items: center;
   margin-left: auto;
   margin-right: 40px;
-  gap: 10px;
+  gap: 12px;
   padding: 10px;
 }
 
 .filter form{
     display: flex;
-    gap: 10px;
+    gap: 12px;
     align-items: center;
 }
 
 select{
     color: black;
+    border-radius: 15px;
+    padding: 5px;
 }
 
+button {
+    display: flex;
+    background-color: #161616;
+    border-radius: 25px;
+    padding: 8px 16px;
+}
 /* Balance container */
 
 .balance_container{
     background-color: #161616;
     width: 84.5%;
     height: 250px;
-    border: 2px solid #000;
+    /* border: 2px solid #000; */
     border-radius: 15px;
     margin: 20px auto;
 }
@@ -116,19 +130,19 @@ select{
     background-color: #161616;
     width: 40%;
     height: 400px;
-    border: 2px solid #000;
+    /* border: 2px solid #000; */
     border-radius: 15px;
 }
 .expense{
     background-color: #161616;
     width: 40%;
     height: 400px;
-    border: 2px solid #000;
+    /* border: 2px solid #000; */
     border-radius: 15px;
 }
 
 .balance{
     padding-top:30px ;
-    padding-left: 60px;
+    padding-left: 40px;
     line-height: 1.5;
 }

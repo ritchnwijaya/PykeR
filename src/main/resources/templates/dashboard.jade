@@ -18,11 +18,15 @@ html(lang="en")
                         a#active(href="#") Cash Flow
             .logout
                 a(href="/login")
-                    img.logout_logo(src="/images/logout.png")
+                    img.logout_logo(src="/images/logout.png", width="20px", height="20px")
+        .top
+            .words
+                h1 Cash Flow
+                p Hello #{user}, let's look at your transaction data:
 
         .filter-wrapper
             .button(onclick='showModal("modal1")')
-                a(href="#", style="margin-left: 30px;") Add Transaction
+                a(href="#") Add Transaction
 
             .modalWindow_container(id="modal1")
                 .modalWindow
@@ -61,7 +65,6 @@ html(lang="en")
                                 a Close
 
             .filter
-                p Filter
                 form(action="/transaction/filter", method="get")
                     label(for="category") Category
                     select#category(name="category", required)
@@ -96,10 +99,9 @@ html(lang="en")
                         option(value="10",selected=selectedMonth == "10") October
                         option(value="11",selected=selectedMonth == "11") November
                         option(value="12",selected=selectedMonth == "12") December
-                    button(style="border:none; background:none")
+                    button(style="border:none;")
                         img(src="/images/search.png", width="20px", height="20px")
 
-        h2(style="text-align: center; margin:0") Cash Flow
         .transaction_container
             h2(style="padding-left: 30px;") Recent Transactions
             .content
@@ -124,10 +126,13 @@ html(lang="en")
                                 td #{t.name}
                                 td
                                     .edit
-                                        a(href="#", onclick="openEditModal(#{t.id}, '#{t.name}', #{t.amount}, '#{t.type}', '#{t.category}', '#{t.date}')") Edit
+                                        a(href="#", onclick="openEditModal(#{t.id}, '#{t.name}', #{t.amount}, '#{t.type}', '#{t.category}', '#{t.date}')")
+                                            img.edit_logo(src="/images/edit.png", width="20px", height="20px")
                                         form(action="/transaction/delete", method="post", style="display:inline")
                                             input(type="hidden", name="transactionId", value=t.id)
-                                            button(type="submit") Delete
+                                            button(type="submit", style="border: none; background: none")
+                                                img(src="/images/bin.png", width="25px", height="25px")
+
             .modalWindow_container(id="modalEdit")
                 .modalWindow
                     h2(style="text-align: center;") Edit Transaction

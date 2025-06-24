@@ -23,6 +23,13 @@ public class Authroutes {
                 String username = req.queryParams("username");
                 String password = req.queryParams("password");
 
+                if (username == null || username.trim().isEmpty() ||
+                        password == null || password.trim().isEmpty()) {
+                    Map<String, Object> model = new HashMap<>();
+                    model.put("error", "Username and password cannot be empty");
+                    return new ModelAndView(model, "sign_up");
+                }
+
                 if (UserDAO.userExists(username)) {
                     Map<String, Object> model = new HashMap<>();
                     model.put("error", "Username already exists");
