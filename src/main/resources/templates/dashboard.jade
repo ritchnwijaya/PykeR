@@ -48,12 +48,15 @@ html(lang="en")
 
                         label(for="category") Category
                         select#category(name="category", required)
-                            option(value="none") All
                             option(value="Food") Food
-                            option(value="social") Social Life
-                            option(value="gift") Gift
-                            option(value="house") Household
-                            option(value="transport") Transportation
+                            option(value="Entertainment") Entertainment
+                            option(value="Groceries") Groceries
+                            option(value="Education") Education
+                            option(value="Transportation") Transportation
+                            option(value="Health Care") Health Care
+                            option(value="Salary") Salary
+                            option(value="Refund") Refund
+                            option(value="Others") Others
                         br
 
                         label(for="name") Description
@@ -68,12 +71,16 @@ html(lang="en")
                 form(action="/transaction/filter", method="get")
                     label(for="category") Category
                     select#category(name="category", required)
-                        option(value="none", selected=selectedCategory =="none") All
+                        option(value="None", selected=selectedCategory =="None") None
                         option(value="Food", selected=selectedCategory =="Food") Food
-                        option(value="social", selected=selectedCategory =="social") Social Life
-                        option(value="gift", selected=selectedCategory =="gift") Gift
-                        option(value="house", selected=selectedCategory =="house") Household
-                        option(value="transport", selected=selectedCategory =="transport") Transportation
+                        option(value="Entertainment", selected=selectedCategory =="Entertainment") Entertainment
+                        option(value="Groceries", selected=selectedCategory =="Groceries") Groceries
+                        option(value="Education", selected=selectedCategory =="Education") Education
+                        option(value="Transportation", selected=selectedCategory =="Transportation") Transportation
+                        option(value="Health Care", selected=selectedCategory =="Health Care") Health Care
+                        option(value="Salary", selected=selectedCategory =="Salary") Salary
+                        option(value="Refund", selected=selectedCategory =="Refund") Refund
+                        option(value="Others", selected=selectedCategory =="Others") Others
 
                     label(for="year") Year
                     select#year(name="year", required)
@@ -154,12 +161,15 @@ html(lang="en")
 
                         label(for="category") Category
                         select(id="editCategory", name="category")
-                            option(value="none") All
                             option(value="Food") Food
-                            option(value="social") Social Life
-                            option(value="gift") Gift
-                            option(value="house") Household
-                            option(value="transport") Transportation
+                            option(value="Entertainment") Entertainment
+                            option(value="Groceries") Groceries
+                            option(value="Education") Education
+                            option(value="Transportation") Transportation
+                            option(value="Health Care") Health Care
+                            option(value="Salary") Salary
+                            option(value="Refund") Refund
+                            option(value="Others") Others
                         br
 
                         label(for="name") Description

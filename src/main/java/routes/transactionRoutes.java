@@ -116,6 +116,7 @@ public class transactionRoutes {
 
 
             Map<String, Object> model = new HashMap<>();
+            model.put("user", user.getUsername());
             model.put("transactions", filtered);
             model.put("selectedCategory", category);
             if (year != null) model.put("selectedYear", year);

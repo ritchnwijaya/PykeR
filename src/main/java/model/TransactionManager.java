@@ -10,26 +10,6 @@ public class TransactionManager {
         return TransactionDAO.getTransactionsByUser(userId);
     }
 
-    public Transaction getById(int userID, int id) {
-        for (Transaction t : getAllTransactions(userID)) {
-            if (t.getId() == id) {
-                return t;
-            }
-        }
-        return null;
-    }
-/*
-    public void updateTransaction(int id, String newName, double newAmount, String newCategory, LocalDate newDate) {
-        Transaction t = getById(id);
-        if (t != null) {
-            t.setName(newName);
-            t.setAmount(newAmount);
-            t.setCategory(newCategory);
-            t.setDate(newDate);
-        }
-    }
-*/
-
     public double getTotalIncome(int userID) {
         double income = 0;
         for(Transaction t: getAllTransactions(userID)) {
@@ -59,8 +39,8 @@ public class TransactionManager {
         List<Transaction> filtered = new ArrayList<>();
 
         for (Transaction t : all) {
-            boolean matchesCategory = category.equals("none") || t.getCategory().equals(category);
-            boolean matchesYear = year.equals("none") || String.valueOf(t.getDate().getYear()).equals(year);
+            boolean matchesCategory = category.equals("None") || t.getCategory().equals(category);
+            boolean matchesYear = String.valueOf(t.getDate().getYear()).equals(year);
             boolean matchesMonth = true;
 
             if (!month.equals("none")) {
@@ -82,7 +62,7 @@ public class TransactionManager {
         List<Transaction> filtered = new ArrayList<>();
 
         for (Transaction t : all) {
-            boolean matchesYear = year.equals("none") || String.valueOf(t.getDate().getYear()).equals(year);
+            boolean matchesYear = String.valueOf(t.getDate().getYear()).equals(year);
             boolean matchesMonth = true;
 
             if (!month.equals("none")) {
