@@ -178,8 +178,8 @@ li a:hover {
     width: 8em;
     margin: 1% auto;
 }
-.modalWindow label #editname {
-
+.modalWindow h2{
+    margin: 20px;
 }
 
 .modalWindow .form input,.form select{

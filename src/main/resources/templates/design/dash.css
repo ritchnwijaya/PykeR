@@ -111,38 +111,62 @@ button {
 
 .balance_container{
     background-color: #161616;
-    width: 84.5%;
-    height: 250px;
+    /* width: 84.5%; */
+    height: 29rem;
     /* border: 2px solid #000; */
     border-radius: 15px;
     margin: 20px auto;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: 72rem;
 }
 
 .income_expense{
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     margin-top: 50px;
-    gap: 4.5%;
+    gap: 2rem;
+    padding: 0 5.3rem;
     margin-bottom: 50px;
 }
 
-.income{
+.income, .expense{
     background-color: #161616;
-    width: 40%;
-    height: 400px;
-    /* border: 2px solid #000; */
-    border-radius: 15px;
-}
-.expense{
-    background-color: #161616;
-    width: 40%;
-    height: 400px;
-    /* border: 2px solid #000; */
+    width: 100%;
+    max-width: 35rem;
+    height: 33rem;
     border-radius: 15px;
 }
 
 .balance{
-    padding-top:30px ;
-    padding-left: 40px;
+    padding: 30px 40px 20px;
     line-height: 1.5;
 }
+
+/* === Make all canvas charts responsive and centered === */
+canvas {
+    display: block;
+    width: 100%;
+    max-width: 40rem;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* === Center the diagram containers === */
+.diagram {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1; /* ← fill remaining vertical space */
+    width: 100%;
+}
+
+#incomePie,
+#expensePie {
+    width: 100%;
+    max-width: 24rem;  /* You can adjust between 18–24rem */
+    height: auto;
+}
+

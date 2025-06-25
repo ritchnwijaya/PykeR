@@ -4,6 +4,8 @@ html(lang="en")
         meta(charset="UTF-8")
         title Login
         link(rel="stylesheet", href="/design/dash.css")
+        script(src="https://cdn.jsdelivr.net/npm/chart.js")
+
     body
         nav.navbar
             div
@@ -53,9 +55,13 @@ html(lang="en")
 
         .balance_container
             .balance
-                h3 Balance Summary : #{balance}
+                h3 Balance : #{balance}
                 p From Year : #{selectedYear} Month: #{selectedMonth}
             .diagram
+                canvas#barChart
+                    if labels.length == 0
+                        p No data available for the selected filters.
+
 
         .income_expense
             .income
@@ -63,8 +69,62 @@ html(lang="en")
                     h3 Income : #{income}
                     p From Year : #{selectedYear} Month: #{selectedMonth}
                 .diagram
+                    canvas#incomePie
             .expense
                 .balance
                     h3 Expense : #{expense}
                     p From Year : #{selectedYear} Month: #{selectedMonth}
                 .diagram
+                    canvas#expensePie
+
+        script.
+          const labels = !{labels};
+          const incomeChartValues = !{incomeChartValues};
+          const expenseChartValues = !{expenseChartValues};
+
+          const incomeCategoryLabels = !{incomeCategoryLabels};
+          const incomeCategoryValues = !{incomeCategoryValues};
+          const expenseCategoryLabels = !{expenseCategoryLabels};
+          const expenseCategoryValues = !{expenseCategoryValues};
+
+          new Chart(document.getElementById('barChart'), {
+            type: 'bar',
+            data: {
+              labels: labels,
+              datasets: [
+                {
+                  label: 'Income',
+                  data: incomeChartValues,
+                  backgroundColor: '#00FFAB'
+                },
+                {
+                  label: 'Expense',
+                  data: expenseChartValues,
+                  backgroundColor: '#FF4E6D'
+                }
+              ]
+            }
+          });
+
+          new Chart(document.getElementById('incomePie'), {
+            type: 'pie',
+            data: {
+              labels: incomeCategoryLabels,
+              datasets: [{
+                data: incomeCategoryValues,
+                backgroundColor: ['#00FFAB', '#00FFD1', '#00C9A7', '#A0FFB3', '#1ABC9C']
+              }]
+            }
+          });
+
+          new Chart(document.getElementById('expensePie'), {
+            type: 'pie',
+            data: {
+              labels: expenseCategoryLabels,
+              datasets: [{
+                data: expenseCategoryValues,
+                backgroundColor: ['#FF6B6B', '#FF5C8A', '#FF4E6D', '#FF3D68', '#FF1E56']
+              }]
+            }
+          });
+
