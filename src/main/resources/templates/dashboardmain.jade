@@ -55,7 +55,7 @@ html(lang="en")
 
         .balance_container
             .balance
-                h3 Balance : #{balance}
+                h3 Balance : €#{balance}
                 p From Year : #{selectedYear} Month: #{selectedMonth}
             .diagram
                 canvas#barChart
@@ -66,13 +66,13 @@ html(lang="en")
         .income_expense
             .income
                 .balance
-                    h3 Income : #{income}
+                    h3 Income : €#{income}
                     p From Year : #{selectedYear} Month: #{selectedMonth}
                 .diagram
                     canvas#incomePie
             .expense
                 .balance
-                    h3 Expense : #{expense}
+                    h3 Expense : €#{expense}
                     p From Year : #{selectedYear} Month: #{selectedMonth}
                 .diagram
                     canvas#expensePie

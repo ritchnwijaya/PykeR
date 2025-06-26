@@ -4,7 +4,6 @@ package routes;
 import spark.ModelAndView;
 import spark.template.jade.JadeTemplateEngine;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -28,14 +27,14 @@ public class transactionRoutes {
 
             int userId = user.getId();
 
-            List<Transaction> transactions = TransactionDAO.getTransactionsByUser(userId);
-
+            TransactionManager manager = new TransactionManager();
+            List<Transaction> transactions = manager.getAllTransactions(userId);
 
             Map<String, Object> model = new HashMap<>();
             model.put("user", user.getUsername());
-            model.put("income", transactionManager.getTotalIncome(userId));
-            model.put("expense", transactionManager.getTotalExpense(userId));
-            model.put("balance", transactionManager.getBalance(userId));
+            model.put("income", manager.getTotalIncome());
+            model.put("expense", manager.getTotalExpense());
+            model.put("balance", manager.getBalance());
             model.put("transactions", transactions);
 
             return new ModelAndView(model, "dashboard");
@@ -57,7 +56,6 @@ public class transactionRoutes {
 
             Transaction t = new Transaction(name, amount, type, category, date);
             TransactionDAO.insertTransaction(t, user.getId());  // Now passes user ID
-
 
             res.redirect("/dashboard");
             return null;
@@ -112,7 +110,9 @@ public class transactionRoutes {
             String year = req.queryParams("year");
             String month = req.queryParams("month");
 
-            List<Transaction> filtered = TransactionManager.getFilteredTransactions(userId, category, year, month);
+            TransactionManager manager = new TransactionManager();
+            manager.getAllTransactions(userId);
+            List<Transaction> filtered = manager.getFilteredTransactions(category, year, month);
 
 
             Map<String, Object> model = new HashMap<>();

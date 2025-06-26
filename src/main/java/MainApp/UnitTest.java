@@ -78,9 +78,9 @@ public class UnitTest {
 
 
         //test 6 = showing the income/expense/balance
-        double income = test.getTotalIncome(userId);
-        double expense = test.getTotalExpense(userId);
-        double balance = test.getBalance(userId);
+        double income = test.getTotalIncome();
+        double expense = test.getTotalExpense();
+        double balance = test.getBalance();
         System.out.println("Test 6 = income : " +  income + "Expense : " + expense + "Balance : " + balance);
 
         //test 7 = showing transactions filtered by month

@@ -5,14 +5,17 @@ import java.util.List;
 import dao.TransactionDAO;
 
 public class TransactionManager {
+    private List<Transaction> transactions;
 
     public List<Transaction> getAllTransactions(int userId) {
-        return TransactionDAO.getTransactionsByUser(userId);
+        this.transactions = TransactionDAO.getTransactionsByUser(userId);
+        return transactions;
     }
 
-    public double getTotalIncome(int userID) {
+
+    public double getTotalIncome() {
         double income = 0;
-        for(Transaction t: getAllTransactions(userID)) {
+        for(Transaction t: transactions) {
             if(t.getType().equals("income")){
                 income += t.getAmount();
             }
@@ -21,9 +24,9 @@ public class TransactionManager {
         return income;
     }
 
-    public double getTotalExpense(int userID) {
+    public double getTotalExpense() {
         double expense = 0;
-        for(Transaction t: getAllTransactions(userID)) {
+        for(Transaction t: transactions) {
             if(t.getType().equals("expense")){
                 expense += t.getAmount();
             }
@@ -31,15 +34,14 @@ public class TransactionManager {
         return expense;
     }
 
-    public double getBalance(int userID) {
-        return getTotalIncome(userID) - getTotalExpense(userID);
+    public double getBalance() {
+        return getTotalIncome() - getTotalExpense();
     }
 
-    public static List<Transaction> getFilteredTransactions(int userId, String category, String year, String month) {
-        List<Transaction> all = TransactionDAO.getTransactionsByUser(userId);
+    public List<Transaction> getFilteredTransactions(String category, String year, String month) {
         List<Transaction> filtered = new ArrayList<>();
 
-        for (Transaction t : all) {
+        for (Transaction t : transactions) {
             boolean matchesCategory = category.equals("None") || t.getCategory().equals(category);
             boolean matchesYear = String.valueOf(t.getDate().getYear()).equals(year);
             boolean matchesMonth = true;
@@ -58,11 +60,10 @@ public class TransactionManager {
         return filtered;
     }
 
-    public static List<Transaction> getFilteredTransactions(int userId, String year, String month) {
-        List<Transaction> all = TransactionDAO.getTransactionsByUser(userId);
+    public List<Transaction> getFilteredTransactions(String year, String month) {
         List<Transaction> filtered = new ArrayList<>();
 
-        for (Transaction t : all) {
+        for (Transaction t : transactions) {
             boolean matchesYear = String.valueOf(t.getDate().getYear()).equals(year);
             boolean matchesMonth = true;
 

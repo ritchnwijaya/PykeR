@@ -48,7 +48,11 @@ public class ChartRoutes {
             String year = req.queryParams("year");
             String month = req.queryParams("month");
 
-            List<Transaction> filtered = TransactionManager.getFilteredTransactions(userId, year, month);
+            TransactionManager manager = new TransactionManager();
+            manager.getAllTransactions(userId);
+            List<Transaction> filtered = manager.getFilteredTransactions(year,month);
+
+
             Map<String, Object> model = buildChartModel(filtered, user, year, month);
             return new ModelAndView(model, "dashboardmain");
         }, new JadeTemplateEngine());
