@@ -17,6 +17,7 @@ public class TransactionManager {
                 income += t.getAmount();
             }
         }
+
         return income;
     }
 
