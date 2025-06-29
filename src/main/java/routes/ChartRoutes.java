@@ -3,6 +3,8 @@ package routes;
 import spark.ModelAndView;
 import spark.template.jade.JadeTemplateEngine;
 
+import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.time.format.TextStyle;
@@ -87,7 +89,7 @@ public class ChartRoutes {
         model.put("income", totalIncome);
         model.put("expense", totalExpense);
         model.put("balance", totalIncome - totalExpense);
-        model.put("selectedYear", year != null ? year : "-");
+        if (year != null) model.put("selectedYear", year);
         model.put("selectedMonth", (month != null && !month.equals("none")) ? month : "-");
 
         model.put("incomeChartValues", toJsonArrayValues(incomeByMonth, allLabels));
@@ -124,6 +126,29 @@ public class ChartRoutes {
     }
 
     private static List<String> mergeKeys(Map<String, Double> income, Map<String, Double> expense) {
+        Set<String> allKeys = new HashSet<>();
+        allKeys.addAll(income.keySet());
+        allKeys.addAll(expense.keySet());
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMM yyyy", Locale.ENGLISH);
+
+        return allKeys.stream()
+                .map(label -> {
+                    try {
+                        YearMonth ym = YearMonth.parse(label, formatter);
+                        return new AbstractMap.SimpleEntry<>(label, ym);
+                    } catch (Exception e) {
+                        return null; // skip invalid
+                    }
+                })
+                .filter(Objects::nonNull)
+                .sorted(Comparator.comparing(Map.Entry::getValue))
+                .map(Map.Entry::getKey)
+                .collect(Collectors.toList());
+    }
+
+
+    /*private static List<String> mergeKeys(Map<String, Double> income, Map<String, Double> expense) {
         Set<String> combined = new TreeSet<>((a, b) -> {
             try {
                 String[] partsA = a.split(" ");
@@ -141,5 +166,5 @@ public class ChartRoutes {
         combined.addAll(income.keySet());
         combined.addAll(expense.keySet());
         return new ArrayList<>(combined);
-    }
+    }*/
 }
