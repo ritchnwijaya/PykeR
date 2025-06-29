@@ -87,7 +87,7 @@ public class TransactionManager {
                 String formattedMonth = String.format("%02d", Integer.parseInt(month));
                 String monthPart = t.getDate().toString().split("-")[1]; // MM
                 matchesMonth = formattedMonth.equals(monthPart);
-            }*/
+            } */
 
             if (matchesYear && matchesMonth) {
                 filtered.add(t);
