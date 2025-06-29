@@ -3,6 +3,7 @@ package routes;
 import spark.ModelAndView;
 import spark.template.jade.JadeTemplateEngine;
 
+import java.text.DecimalFormat;
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -85,10 +86,11 @@ public class ChartRoutes {
         List<String> allLabels = mergeKeys(incomeByMonth, expenseByMonth);
 
         Map<String, Object> model = new HashMap<>();
+        DecimalFormat df = new DecimalFormat("#.00");
         model.put("user", user.getUsername());
-        model.put("income", totalIncome);
-        model.put("expense", totalExpense);
-        model.put("balance", totalIncome - totalExpense);
+        model.put("income", df.format(totalIncome));
+        model.put("expense", df.format(totalExpense));
+        model.put("balance", df.format(totalIncome - totalExpense));
         if (year != null) model.put("selectedYear", year);
         model.put("selectedMonth", (month != null && !month.equals("none")) ? month : "-");
 
