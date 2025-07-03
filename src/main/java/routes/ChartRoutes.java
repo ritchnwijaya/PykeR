@@ -61,7 +61,7 @@ public class ChartRoutes {
         }, new JadeTemplateEngine());
     }
 
-    // ✅ CHART MODEL BUILDER
+    // CHART MODEL BUILDER
     private static Map<String, Object> buildChartModel(List<Transaction> transactions, User user, String year, String month) {
         Map<String, Double> incomeByMonth = new LinkedHashMap<>();
         Map<String, Double> expenseByMonth = new LinkedHashMap<>();
@@ -106,7 +106,7 @@ public class ChartRoutes {
         return model;
     }
 
-    // ✅ HELPERS
+    // HELPERS
 
     private static String toJsonArray(Collection<String> items) {
         return items.stream()
@@ -117,13 +117,13 @@ public class ChartRoutes {
     private static String toJsonArrayValues(Map<String, Double> map, Collection<String> keys) {
         return keys.stream()
                 .map(k -> map.getOrDefault(k, 0.0))
-                .map(String::valueOf)  // ✅ Ensures numbers not strings
+                .map(String::valueOf)  // Ensures numbers not strings
                 .collect(Collectors.joining(",", "[", "]"));
     }
 
     private static String toJsonArrayValues(Map<String, Double> map) {
         return map.values().stream()
-                .map(String::valueOf)  // ✅ Ensures numbers not strings
+                .map(String::valueOf)  // Ensures numbers not strings
                 .collect(Collectors.joining(",", "[", "]"));
     }
 

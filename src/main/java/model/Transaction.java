@@ -32,9 +32,5 @@ public class Transaction {
     public void setId(int id) { this.id = id; }
     public void setName(String name) { this.name = name; }
     public void setAmount(double amount) { this.amount = amount; }
-    public void setType(String type) { this.type = type; }
-    public void setCategory(String category) { this.category = category; }
-    public void setDate(LocalDate date) { this.date = date; }
-
 
 }

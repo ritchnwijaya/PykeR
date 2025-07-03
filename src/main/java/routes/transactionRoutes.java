@@ -114,7 +114,6 @@ public class transactionRoutes {
             manager.getAllTransactions(userId);
             List<Transaction> filtered = manager.getFilteredTransactions(category, year, month);
 
-
             Map<String, Object> model = new HashMap<>();
             model.put("user", user.getUsername());
             model.put("transactions", filtered);
