@@ -1,4 +1,5 @@
 import dao.UserDAO;
+import dao.TransactionDAO;
 import model.TransactionManager;
 import org.junit.jupiter.api.Test;
 import java.io.IOException;
@@ -119,9 +120,120 @@ public class UnitTesting {
     }
 
     //test for transactionDAO class
+    @Test
+    public void testGetTransactionsByUser() {
+        User user = UserDAO.getUser("thao");
+        assertNotNull(user, "User must exist in DB");
+        int userId = user.getId();
 
+        Transaction testTransaction = new Transaction("FetchTest", 150.0, "expense", "TestCategory", LocalDate.of(2025, 6, 30));
+        TransactionDAO.insertTransaction(testTransaction, userId);
 
+        // Retrieve transactions
+        List<Transaction> transactions = TransactionDAO.getTransactionsByUser(userId);
 
+        boolean found = false;
+        for (Transaction t : transactions) {
+            if (t.getName().equals("FetchTest")) {
+                assertEquals(150.0, t.getAmount());
+                assertEquals("expense", t.getType());
+                assertEquals("TestCategory", t.getCategory());
+                assertEquals(LocalDate.of(2025, 6, 30), t.getDate());
+                found = true;
+                break;
+            }
+        }
+    }
 
+    @Test
+    public void testInsertTransaction() {
+        User user = UserDAO.getUser("thao");
+        assertNotNull(user, "User must exist in DB");
+        int userId = user.getId();
 
+        Transaction transaction = new Transaction("TestInsert", 100.0, "income", "TestCat", LocalDate.of(2025, 7, 1));
+        TransactionDAO.insertTransaction(transaction, userId);
+
+        List<Transaction> transactions = TransactionDAO.getTransactionsByUser(userId);
+        for (Transaction t : transactions) {
+            if (t.getName().equals("TestInsert")) {
+                assertEquals(100.0, t.getAmount());
+                assertEquals("income", t.getType());
+                assertEquals("TestCat", t.getCategory());
+                assertEquals(LocalDate.of(2025, 7, 1), t.getDate());
+                return;
+            }
+        }
+    }
+
+    @Test
+    public void testDeleteTransactionByUser() {
+        User user = UserDAO.getUser("thao");
+        assertNotNull(user, "User must exist in DB");
+        int userId = user.getId();
+
+        Transaction transaction = new Transaction("ToDelete", 150.0, "expense", "TempCat", LocalDate.of(2025, 7, 4));
+        TransactionDAO.insertTransaction(transaction, userId);
+
+        List<Transaction> transactions = TransactionDAO.getTransactionsByUser(userId);
+        int deleteId = -1;
+        for (Transaction t : transactions) {
+            if (t.getName().equals("ToDelete") && t.getAmount() == 150.0) {
+                deleteId = t.getId();
+                break;
+            }
+        }
+
+        if (deleteId == -1) {
+            fail("Transaction not found for deletion");
+        }
+
+        TransactionDAO.deleteTransactionByUser(deleteId, userId);
+
+        List<Transaction> afterDelete = TransactionDAO.getTransactionsByUser(userId);
+        for (Transaction t : afterDelete) {
+            if (t.getId() == deleteId) {
+                fail("Transaction was not deleted");
+            }
+        }
+    }
+
+    @Test
+    public void testUpdateTransaction() {
+        User user = UserDAO.getUser("thao");
+        assertNotNull(user, "User must exist in DB");
+        int userId = user.getId();
+
+        Transaction original = new Transaction("ToUpdate", 200.0, "expense", "Transportation", LocalDate.of(2025, 7, 2));
+        TransactionDAO.insertTransaction(original, userId);
+
+        List<Transaction> transactions = TransactionDAO.getTransactionsByUser(userId);
+        for (Transaction t : transactions) {
+            if (t.getName().equals("ToUpdate") && t.getAmount() == 200.0) {
+                t.setName("UpdatedName");
+                t.setAmount(300.0);
+                t.setType("income");
+                t.setCategory("Food");
+                t.setDate(LocalDate.of(2025, 7, 3));
+
+                TransactionDAO.updateTransaction(t, userId);
+                break;
+            }
+        }
+
+        List<Transaction> updatedList = TransactionDAO.getTransactionsByUser(userId);
+        for (Transaction t : updatedList) {
+            if (t.getName().equals("UpdatedName") && t.getAmount() == 300.0) {
+                assertEquals("income", t.getType());
+                assertEquals("Food", t.getCategory());
+                assertEquals(LocalDate.of(2025, 7, 3), t.getDate());
+                return;
+            }
+        }
+    }
 }
+
+
+
+
+
