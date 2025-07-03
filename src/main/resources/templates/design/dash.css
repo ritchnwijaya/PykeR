@@ -141,7 +141,7 @@ button {
 }
 
 .balance{
-    padding: 30px 40px 20px;
+    padding: 30px 40px 0;
     line-height: 1.5;
 }
 
@@ -166,7 +166,7 @@ canvas {
 #incomePie,
 #expensePie {
     width: 100%;
-    max-width: 24rem;  /* You can adjust between 18–24rem */
+    max-width: 26rem;
     height: auto;
 }
 

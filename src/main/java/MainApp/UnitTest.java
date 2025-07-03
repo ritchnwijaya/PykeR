@@ -3,6 +3,8 @@ package MainApp;
 import model.*;
 import dao.*;
 import model.TransactionManager;
+
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -75,7 +77,6 @@ public class UnitTest {
         } else {
             System.out.println("Test 5 failed = Update did not apply.");
         }
-
 
         //test 6 = showing the income/expense/balance
         double income = test.getTotalIncome();

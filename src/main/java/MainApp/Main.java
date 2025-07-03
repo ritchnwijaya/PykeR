@@ -13,7 +13,6 @@ public class Main {
         staticFiles.location("/templates"); // Looks for files in src/main/resources/public
         TransactionManager transactionManager = new TransactionManager();
 
-
         Authroutes.setUp();
         transactionRoutes.setUp(transactionManager);
         ChartRoutes.setUp(transactionManager);
