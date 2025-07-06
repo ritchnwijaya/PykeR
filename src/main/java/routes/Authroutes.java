@@ -13,7 +13,6 @@ public class Authroutes {
             //login-signup
 
             get("/signup", (req, res) -> {
-                System.out.println("GET /signup called");
                 Map<String, Object> model = new HashMap<>();
                 model.put("error", null);  // no error initially
                 return new ModelAndView(model, "sign_up");
