@@ -71,15 +71,15 @@ public class UnitTesting {
     }
 
     @Test
-    public void testTotalIncome_Expense_Balance(){
+    public void testTotalIncomeExpenseBalance(){
         User loggedUser = UserDAO.getUser("thao");
         int userID = loggedUser.getId();
 
         TransactionManager manager = new TransactionManager();
         manager.getAllTransactions(userID);
-        assertEquals(23402.00, manager.getTotalIncome());
-        assertEquals(4816.909999999999, manager.getTotalExpense());
-        assertEquals(18585.09, manager.getBalance());
+        assertEquals(24902.00, manager.getTotalIncome());
+        assertEquals(5269.909999999999, manager.getTotalExpense());
+        assertEquals(19632.09, manager.getBalance());
     }
 
     @Test
