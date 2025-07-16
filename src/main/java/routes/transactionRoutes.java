@@ -1,118 +1,113 @@
 package routes;
 
-
 import spark.ModelAndView;
 import spark.template.jade.JadeTemplateEngine;
+import spark.Request;
+import spark.Response;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.time.LocalDate;
+
 import model.User;
 import model.TransactionManager;
 import dao.TransactionDAO;
 import model.Transaction;
-import java.time.LocalDate;
+
 import static spark.Spark.*;
 
-
 public class transactionRoutes {
-    public static void setUp(TransactionManager transactionManager){
 
-        get("/dashboard", (req, res) -> {
-            User user = req.session().attribute("user");
-            if (user == null) {
-                res.redirect("/login");
-                return null;
-            }
+    private static TransactionManager transactionManager;
+
+    private static final String DASHBOARD = "/dashboard";
+    private static final String ADD_TRANSACTION = "/transaction/add";
+    private static final String DELETE_TRANSACTION = "/transaction/delete";
+    private static final String EDIT_TRANSACTION = "/transaction/edit";
+    private static final String FILTER_TRANSACTION = "/transaction/filter";
+
+    public static void setUp(TransactionManager tm) {
+        transactionManager = tm;
+
+        get(DASHBOARD, (req, res) -> {
+            User user = getAuthenticatedUser(req, res);
+            if (user == null) return null;
 
             int userId = user.getId();
-
-            TransactionManager manager = new TransactionManager();
-            List<Transaction> transactions = manager.getAllTransactions(userId);
+            List<Transaction> transactions = transactionManager.getAllTransactions(userId);
 
             Map<String, Object> model = new HashMap<>();
             model.put("user", user.getUsername());
-            model.put("income", manager.getTotalIncome());
-            model.put("expense", manager.getTotalExpense());
-            model.put("balance", manager.getBalance());
+            model.put("income", transactionManager.getTotalIncome());
+            model.put("expense", transactionManager.getTotalExpense());
+            model.put("balance", transactionManager.getBalance());
             model.put("transactions", transactions);
 
             return new ModelAndView(model, "dashboard");
         }, new JadeTemplateEngine());
 
-
-        post("/transaction/add", (req, res) -> {
-            User user = req.session().attribute("user");
-            if (user == null) {
-                res.redirect("/login");
-                return null;
-            }
+        post(ADD_TRANSACTION, (req, res) -> {
+            User user = getAuthenticatedUser(req, res);
+            if (user == null) return null;
 
             String name = req.queryParams("name");
-            double amount = Double.parseDouble(req.queryParams("amount"));
+            double amount = safeParseDouble(req.queryParams("amount"));
             String type = req.queryParams("type");
             String category = req.queryParams("category");
-            LocalDate date = LocalDate.parse(req.queryParams("date"));
+            LocalDate date = safeParseDate(req.queryParams("date"));
 
             Transaction t = new Transaction(name, amount, type, category, date);
-            TransactionDAO.insertTransaction(t, user.getId());  // Now passes user ID
+            TransactionDAO.insertTransaction(t, user.getId());
 
-            res.redirect("/dashboard");
+            res.redirect(DASHBOARD);
             return null;
         });
 
-        post("/transaction/delete", (req, res) -> {
-            User user = req.session().attribute("user");
-            if (user == null) {
-                res.redirect("/login");
-                return null;
-            }
+        post(DELETE_TRANSACTION, (req, res) -> {
+            User user = getAuthenticatedUser(req, res);
+            if (user == null) return null;
 
-            int transactionId = Integer.parseInt(req.queryParams("transactionId"));
+            int transactionId = safeParseInt(req.queryParams("transactionId"));
             int userId = user.getId();
 
             TransactionDAO.deleteTransactionByUser(transactionId, userId);
 
-            res.redirect("/dashboard");
+            res.redirect(DASHBOARD);
             return null;
         });
 
-        post("/transaction/edit", (req, res) -> {
-            User user = req.session().attribute("user");
-            if (user == null) {
-                res.redirect("/login");
-                return null;
-            }
+        post(EDIT_TRANSACTION, (req, res) -> {
+            User user = getAuthenticatedUser(req, res);
+            if (user == null) return null;
 
-            int id = Integer.parseInt(req.queryParams("id"));
+            int id = safeParseInt(req.queryParams("id"));
             String name = req.queryParams("name");
-            double amount = Double.parseDouble(req.queryParams("amount"));
+            double amount = safeParseDouble(req.queryParams("amount"));
             String type = req.queryParams("type");
             String category = req.queryParams("category");
-            LocalDate date = LocalDate.parse(req.queryParams("date"));
+            LocalDate date = safeParseDate(req.queryParams("date"));
 
             Transaction updated = new Transaction(name, amount, type, category, date);
             updated.setId(id);
 
             TransactionDAO.updateTransaction(updated, user.getId());
-            res.redirect("/dashboard");
+
+            res.redirect(DASHBOARD);
             return null;
         });
 
-        get("/transaction/filter", (req, res) -> {
-            User user = req.session().attribute("user");
-            if (user == null) {
-                res.redirect("/login");
-                return null;
-            }
+        get(FILTER_TRANSACTION, (req, res) -> {
+            User user = getAuthenticatedUser(req, res);
+            if (user == null) return null;
+
             int userId = user.getId();
             String category = req.queryParams("category");
             String year = req.queryParams("year");
             String month = req.queryParams("month");
 
-            TransactionManager manager = new TransactionManager();
-            manager.getAllTransactions(userId);
-            List<Transaction> filtered = manager.getFilteredTransactions(category, year, month);
+            transactionManager.getAllTransactions(userId);
+            List<Transaction> filtered = transactionManager.getFilteredTransactions(category, year, month);
 
             Map<String, Object> model = new HashMap<>();
             model.put("user", user.getUsername());
@@ -123,8 +118,42 @@ public class transactionRoutes {
 
             return new ModelAndView(model, "dashboard");
         }, new JadeTemplateEngine());
-
-
     }
 
+    // Helper method for user auth check and redirect
+    private static User getAuthenticatedUser(Request req, Response res) {
+        User user = req.session().attribute("user");
+        if (user == null) {
+            res.redirect("/login");
+            return null;
+        }
+        return user;
+    }
+
+    // Safe parse int with fallback to -1 if invalid
+    private static int safeParseInt(String s) {
+        try {
+            return Integer.parseInt(s);
+        } catch (Exception e) {
+            return -1; // or handle better depending on requirements
+        }
+    }
+
+    // Safe parse double with fallback to 0.0 if invalid
+    private static double safeParseDouble(String s) {
+        try {
+            return Double.parseDouble(s);
+        } catch (Exception e) {
+            return 0.0;
+        }
+    }
+
+    // Safe parse LocalDate, returns null if invalid
+    private static LocalDate safeParseDate(String s) {
+        try {
+            return LocalDate.parse(s);
+        } catch (Exception e) {
+            return null;
+        }
+    }
 }

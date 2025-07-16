@@ -1,6 +1,6 @@
 package MainApp;
 
-import routes.Authroutes;
+import routes.AuthRoutes;
 import routes.transactionRoutes;
 import model.TransactionManager;
 import routes.ChartRoutes;
@@ -13,7 +13,7 @@ public class Main {
         staticFiles.location("/templates"); // Looks for files in src/main/resources/public
         TransactionManager transactionManager = new TransactionManager();
 
-        Authroutes.setUp();
+        AuthRoutes.setUp();
         transactionRoutes.setUp(transactionManager);
         ChartRoutes.setUp(transactionManager);
 

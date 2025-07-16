@@ -6,11 +6,9 @@ import spark.template.jade.JadeTemplateEngine;
 import java.text.DecimalFormat;
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
+import java.time.format.TextStyle;
 import java.util.*;
 import java.util.stream.Collectors;
-import java.time.format.TextStyle;
-import java.time.Month;
-import java.util.Locale;
 
 import model.User;
 import dao.TransactionDAO;
@@ -21,9 +19,13 @@ import static spark.Spark.*;
 
 public class ChartRoutes {
 
+    private static final String ROUTE_DASHBOARD_MAIN = "/dashboardmain";
+    private static final String ROUTE_DASHBOARD_FILTER = "/dashboardmain/filter";
+    private static final int DEFAULT_YEAR = 2025;
+
     public static void setUp(TransactionManager transactionManager) {
 
-        get("/dashboardmain", (req, res) -> {
+        get(ROUTE_DASHBOARD_MAIN, (req, res) -> {
             User user = req.session().attribute("user");
             if (user == null) {
                 res.redirect("/login");
@@ -31,16 +33,15 @@ public class ChartRoutes {
             }
 
             int userId = user.getId();
-            int defaultYear = 2025;
             List<Transaction> transactions = TransactionDAO.getTransactionsByUser(userId).stream()
-                    .filter(t -> t.getDate().getYear() == defaultYear)
+                    .filter(t -> t.getDate().getYear() == DEFAULT_YEAR)
                     .toList();
 
-            Map<String, Object> model = buildChartModel(transactions, user, String.valueOf(defaultYear), "none");
+            Map<String, Object> model = buildChartModel(transactions, user, String.valueOf(DEFAULT_YEAR), "none");
             return new ModelAndView(model, "dashboardmain");
         }, new JadeTemplateEngine());
 
-        get("/dashboardmain/filter", (req, res) -> {
+        get(ROUTE_DASHBOARD_FILTER, (req, res) -> {
             User user = req.session().attribute("user");
             if (user == null) {
                 res.redirect("/login");
@@ -53,8 +54,7 @@ public class ChartRoutes {
 
             TransactionManager manager = new TransactionManager();
             manager.getAllTransactions(userId);
-            List<Transaction> filtered = manager.getFilteredTransactions(year,month);
-
+            List<Transaction> filtered = manager.getFilteredTransactions(year, month);
 
             Map<String, Object> model = buildChartModel(filtered, user, year, month);
             return new ModelAndView(model, "dashboardmain");
@@ -72,6 +72,7 @@ public class ChartRoutes {
 
         for (Transaction t : transactions) {
             String monthLabel = t.getDate().getMonth().getDisplayName(TextStyle.SHORT, Locale.ENGLISH) + " " + t.getDate().getYear();
+
             if ("income".equalsIgnoreCase(t.getType())) {
                 totalIncome += t.getAmount();
                 incomeByMonth.merge(monthLabel, t.getAmount(), Double::sum);
@@ -87,11 +88,12 @@ public class ChartRoutes {
 
         Map<String, Object> model = new HashMap<>();
         DecimalFormat df = new DecimalFormat("#.00");
+
         model.put("user", user.getUsername());
         model.put("income", df.format(totalIncome));
         model.put("expense", df.format(totalExpense));
         model.put("balance", df.format(totalIncome - totalExpense));
-        if (year != null) model.put("selectedYear", year);
+        if (year != null && !year.isEmpty()) model.put("selectedYear", year);
         model.put("selectedMonth", (month != null && !month.equals("none")) ? month : "-");
 
         model.put("incomeChartValues", toJsonArrayValues(incomeByMonth, allLabels));
@@ -117,13 +119,13 @@ public class ChartRoutes {
     private static String toJsonArrayValues(Map<String, Double> map, Collection<String> keys) {
         return keys.stream()
                 .map(k -> map.getOrDefault(k, 0.0))
-                .map(String::valueOf)  // Ensures numbers not strings
+                .map(String::valueOf)
                 .collect(Collectors.joining(",", "[", "]"));
     }
 
     private static String toJsonArrayValues(Map<String, Double> map) {
         return map.values().stream()
-                .map(String::valueOf)  // Ensures numbers not strings
+                .map(String::valueOf)
                 .collect(Collectors.joining(",", "[", "]"));
     }
 
@@ -140,7 +142,7 @@ public class ChartRoutes {
                         YearMonth ym = YearMonth.parse(label, formatter);
                         return new AbstractMap.SimpleEntry<>(label, ym);
                     } catch (Exception e) {
-                        return null; // skip invalid
+                        return null;
                     }
                 })
                 .filter(Objects::nonNull)
@@ -149,24 +151,4 @@ public class ChartRoutes {
                 .collect(Collectors.toList());
     }
 
-
-    /*private static List<String> mergeKeys(Map<String, Double> income, Map<String, Double> expense) {
-        Set<String> combined = new TreeSet<>((a, b) -> {
-            try {
-                String[] partsA = a.split(" ");
-                String[] partsB = b.split(" ");
-                int yearA = Integer.parseInt(partsA[1]);
-                int yearB = Integer.parseInt(partsB[1]);
-                int monthA = Month.valueOf(partsA[0].toUpperCase(Locale.ENGLISH)).getValue();
-                int monthB = Month.valueOf(partsB[0].toUpperCase(Locale.ENGLISH)).getValue();
-                return yearA != yearB ? Integer.compare(yearA, yearB) : Integer.compare(monthA, monthB);
-            } catch (Exception e) {
-                return a.compareTo(b);
-            }
-        });
-
-        combined.addAll(income.keySet());
-        combined.addAll(expense.keySet());
-        return new ArrayList<>(combined);
-    }*/
 }
