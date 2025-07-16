@@ -11,7 +11,6 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 import model.User;
-import dao.TransactionDAO;
 import model.Transaction;
 import model.TransactionManager;
 
@@ -33,11 +32,15 @@ public class ChartRoutes {
             }
 
             int userId = user.getId();
-            List<Transaction> transactions = TransactionDAO.getTransactionsByUser(userId).stream()
+            TransactionManager manager = new TransactionManager();
+            List<Transaction> allTransactions = manager.getAllTransactions(userId);
+            List<Transaction> filtered = allTransactions.stream()
                     .filter(t -> t.getDate().getYear() == DEFAULT_YEAR)
                     .toList();
 
-            Map<String, Object> model = buildChartModel(transactions, user, String.valueOf(DEFAULT_YEAR), "none");
+            manager.setTransactions(filtered);
+
+            Map<String, Object> model = buildChartModel(manager, user, String.valueOf(DEFAULT_YEAR), "none");
             return new ModelAndView(model, "dashboardmain");
         }, new JadeTemplateEngine());
 
@@ -52,33 +55,34 @@ public class ChartRoutes {
             String year = req.queryParams("year");
             String month = req.queryParams("month");
 
+
             TransactionManager manager = new TransactionManager();
             manager.getAllTransactions(userId);
-            List<Transaction> filtered = manager.getFilteredTransactions(year, month);
 
-            Map<String, Object> model = buildChartModel(filtered, user, year, month);
+            List<Transaction> filtered = manager.getFilteredTransactions(year, month);
+            manager.setTransactions(filtered);
+
+            Map<String, Object> model = buildChartModel(manager, user, year, month);
             return new ModelAndView(model, "dashboardmain");
         }, new JadeTemplateEngine());
     }
 
     // CHART MODEL BUILDER
-    private static Map<String, Object> buildChartModel(List<Transaction> transactions, User user, String year, String month) {
+    private static Map<String, Object> buildChartModel(TransactionManager manager, User user, String year, String month) {
         Map<String, Double> incomeByMonth = new LinkedHashMap<>();
         Map<String, Double> expenseByMonth = new LinkedHashMap<>();
         Map<String, Double> incomeCategories = new HashMap<>();
         Map<String, Double> expenseCategories = new HashMap<>();
 
-        double totalIncome = 0, totalExpense = 0;
+        List<Transaction> transactions = manager.getTransactions();
 
         for (Transaction t : transactions) {
             String monthLabel = t.getDate().getMonth().getDisplayName(TextStyle.SHORT, Locale.ENGLISH) + " " + t.getDate().getYear();
 
             if ("income".equalsIgnoreCase(t.getType())) {
-                totalIncome += t.getAmount();
                 incomeByMonth.merge(monthLabel, t.getAmount(), Double::sum);
                 incomeCategories.merge(t.getCategory(), t.getAmount(), Double::sum);
             } else if ("expense".equalsIgnoreCase(t.getType())) {
-                totalExpense += t.getAmount();
                 expenseByMonth.merge(monthLabel, t.getAmount(), Double::sum);
                 expenseCategories.merge(t.getCategory(), t.getAmount(), Double::sum);
             }
@@ -90,9 +94,9 @@ public class ChartRoutes {
         DecimalFormat df = new DecimalFormat("#.00");
 
         model.put("user", user.getUsername());
-        model.put("income", df.format(totalIncome));
-        model.put("expense", df.format(totalExpense));
-        model.put("balance", df.format(totalIncome - totalExpense));
+        model.put("income", df.format(manager.getTotalIncome()));
+        model.put("expense", df.format(manager.getTotalExpense()));
+        model.put("balance", df.format(manager.getBalance()));
         if (year != null && !year.isEmpty()) model.put("selectedYear", year);
         model.put("selectedMonth", (month != null && !month.equals("none")) ? month : "-");
 

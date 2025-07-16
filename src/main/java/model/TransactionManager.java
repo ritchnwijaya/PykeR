@@ -9,6 +9,14 @@ import java.util.Locale;
 public class TransactionManager {
     private List<Transaction> transactions = new ArrayList<>();
 
+    public void setTransactions(List<Transaction> transactions) {
+        this.transactions = transactions;
+    }
+
+    public List<Transaction> getTransactions() {
+        return transactions;
+    }
+
     public List<Transaction> getAllTransactions(int userId) {
         transactions = TransactionDAO.getTransactionsByUser(userId);
         return transactions;
