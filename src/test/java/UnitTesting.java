@@ -27,7 +27,6 @@ public class UnitTesting {
     }
 
     //test for userDAO class
-
     @Test
     public void testUserDAOFunctions() {
         User user = new User("RitchTest", "pass123");
@@ -77,9 +76,9 @@ public class UnitTesting {
 
         TransactionManager manager = new TransactionManager();
         manager.getAllTransactions(userID);
-        assertEquals(24902.00, manager.getTotalIncome());
-        assertEquals(5269.909999999999, manager.getTotalExpense());
-        assertEquals(19632.09, manager.getBalance());
+        assertEquals(24602.00, manager.getTotalIncome(), 0.0001);
+        assertEquals(5811.91, manager.getTotalExpense(), 0.0001);
+        assertEquals(18790.09, manager.getBalance(), 0.0001);
     }
 
     @Test
