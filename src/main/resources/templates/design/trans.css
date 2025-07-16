@@ -1,4 +1,4 @@
-*{
+* {
     margin: 0;
     color: white;
 }
@@ -6,13 +6,14 @@
 body {
     margin: 0;
     font-family: sans-serif;
-    background-color:  #0a0a0a;
+    background-color: #0a0a0a;
 }
 
 strong {
     font-size: 20px;
     margin-left: 10px;
 }
+
 .navbar {
     display: flex;
     justify-content: space-between;
@@ -24,7 +25,7 @@ strong {
     margin-bottom: 20px;
 }
 
-#active{
+#active {
     background-color: #171717;
     border-radius: 15px;
 }
@@ -35,20 +36,18 @@ strong {
     transform: translateX(-50%);
 }
 
-.center-links ul{
+.center-links ul {
     list-style: none;
     padding: 0;
-
 }
 
-.center-links li{
+.center-links li {
     display: inline;
 }
 
 .center-links a {
     margin: 0 1rem;
     text-decoration: none;
-    /*color: white;*/
     padding: 14px 16px;
 }
 
@@ -65,13 +64,13 @@ li a:hover {
     border-radius: 15px;
 }
 
-.top{
+.top {
     display: flex;
     padding: 20px;
     align-items: center;
 }
 
-.words{
+.words {
     margin-left: 50px;
     line-height: 1.5;
 }
@@ -79,63 +78,34 @@ li a:hover {
 .transaction_container {
     width: 80%;
     border-radius: 15px;
-    margin: 30px auto;
-    overflow-x: scroll; /* Horizontal scroll */
-    overflow-y: scroll; /* Vertical scroll */
-    margin-top: 10px;
+    margin: 30px auto 10px auto;
+    overflow-x: scroll;
+    overflow-y: scroll;
 }
 
 .transaction_container > h2 {
     padding: 30px 20px 20px 40px;
     background-color: #171717;
 }
+
 .content {
     width: 100%;
     height: 40rem;
 }
 
-.filter {
-    display: flex;
-    align-items: center;
-    margin-left: auto;
-    padding: 10px;
-}
-
-.filter form{
-    display: flex;
-    gap: 12px;
-    align-items: center;
-}
-
-.filter form select{
-    color: black;
-    border-radius: 15px;
-    padding: 5px;
-}
-
-.filter-wrapper{
+.filter-wrapper {
     display: flex;
     justify-content: right;
     width: 80%;
-    margin: 30px auto;
-    margin-top: 10px;
-    margin-bottom: 0px;
+    margin: 30px auto 0 auto;
 }
 
-.filter button{
-    display: flex;
-    align-items: center;
-    background-color: #161616;
-    border-radius: 25px;
-    padding: 8px 16px;
-}
-
-.button{
+.button {
     display: flex;
     align-items: center;
 }
 
-.button a{
+.button a {
     background-color: #E6E6E6;
     border-radius: 25px;
     text-decoration: none;
@@ -146,43 +116,72 @@ li a:hover {
     margin-left: 12px;
 }
 
-.modalWindow_container{
+.filter {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    padding: 10px;
+}
+
+.filter form {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.filter form select {
+    color: black;
+    border-radius: 15px;
+    padding: 5px;
+}
+
+.filter button{
+    display: flex;
+    align-items: center;
+    background-color: #161616;
+    border-radius: 25px;
+    padding: 8px 16px;
+}
+
+.modalWindow_container {
     position: fixed;
     width: 100%;
     height: 100%;
     background: transparent;
-    top: 0%;
-    left: 0%;
+    top: 0;
+    left: 0;
     z-index: 9999;
-    transition: 0.4%;
+    transition: 0.4s;
     pointer-events: none;
     opacity: 0;
 }
 
-.modalWindow{
+.modalWindow {
     width: 500px;
-    height: auto;
     max-height: 90vh;
-    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.3);
-    border-radius: 10px;
     padding: 20px 20px 30px 20px;
     background: #161616;
+    border-radius: 10px;
+    box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.3);
     position: absolute;
     top: 20%;
     left: calc(50% - 250px);
     color: white;
 }
 
-.modalWindow label{
+.modalWindow label {
     display: inline-block;
     width: 8em;
     margin: 1% auto;
 }
-.modalWindow h2{
+
+.modalWindow h2 {
     margin: 20px;
+    text-align: center;
 }
 
-.modalWindow .form input,.form select{
+.modalWindow .form input,
+.modalWindow .form select {
     width: 50%;
     background-color: white;
     border: 1px solid #999;
@@ -193,26 +192,11 @@ li a:hover {
     color: black;
 }
 
-.modalWindow .form .save .button{
-    margin-top: 10px;
-}
-.form{
+.form {
     padding-left: 50px;
 }
-.save{
-    padding-left: 28%;
-    display: flex;
-    gap: 30px;
-}
 
-.edit{
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    align-items: center;
-}
-
-.form button{
+.form button {
     border: none;
     background: none;
     background-color: #E6E6E6;
@@ -222,7 +206,21 @@ li a:hover {
     padding: 8px 16px;
     line-height: 22px;
     font-size: medium;
+}
+
+.save {
+    padding-left: 28%;
+    display: flex;
+    gap: 30px;
+    align-items: center;
     margin-top: 10px;
+}
+
+.edit {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
 }
 
 table {
@@ -231,8 +229,6 @@ table {
     font-size: 0.9rem;
     table-layout: fixed;
     background-color: #171717;
-    /* border-radius: 0.5rem; */
-    overflow: hidden;
     box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
 }
 
@@ -245,7 +241,6 @@ thead {
 th,
 td {
     padding: 0.75rem 1rem;
-    border-bottom: 1px #e5e7eb;
     text-align: center;
 }
 
@@ -257,5 +252,3 @@ tr:hover {
     background-color: #2a2a2a;
     transition: background-color 0.2s ease;
 }
-
-
