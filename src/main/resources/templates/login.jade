@@ -1,13 +1,12 @@
 doctype html
 html
     head
-        title Login
+        title PykeR Login
         link(rel="stylesheet", href="/design/styles.css")
     body
         div.login-box
 
             h1 PykeR
-            h2 Login here
             if error
                 p(style="color:red") #{error}
 
@@ -18,7 +17,7 @@ html
                 label Password
                 input(type="password", name="password", placeholder='password', required)
                 br
-                button(type="submit") Login
+                button(type="submit") Log In
             p
                 | Don't have an account?
                 a(href="/signup") Sign Up here

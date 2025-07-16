@@ -1,31 +1,37 @@
-*{
-    margin : 0;
+* {
+    margin: 10px;
     padding: 0;
-    font-family:  Montserrat, sans-serif;
+    font-family: Montserrat, sans-serif;
     box-sizing: border-box;
 }
 
-body{
-    background: rgb(128,128,128);
+body {
+    background-color: #0a0a0a;
+    color: white;
 }
 
-.login-box{
-    background: #ffffff;
+.login-box {
+    background-color: #171717;
     padding: 30px 120px;
     width: 550px;
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%,-50%);
+    transform: translate(-50%, -50%);
     text-align: center;
     border-radius: 10px;
+    color: white;
 }
 
-.login-box h2{
-    margin-bottom: 20px;
+.login-box h2,
+.login-box h1,
+.login-box label,
+.login-box p,
+.login-box a {
+    color: white;
 }
 
-.login-box button{
+.login-box button {
     width: 100%;
     padding: 10px 0;
     display: flex;
@@ -33,13 +39,19 @@ body{
     justify-content: center;
     margin: 20px 0;
     border-radius: 30px;
-    background: transparent;
-    border: 1px solid #999;
+    background: white;        /* White background */
+    border: none;             /* Remove border */
     font-weight: 500;
     cursor: pointer;
+    color: black;             /* Black text */
+    transition: background-color 0.3s ease;
 }
 
-.login-box input{
+.login-box button:hover {
+    background-color: #e0e0e0;  /* Slightly darker white on hover */
+}
+
+.login-box input {
     width: 100%;
     background: transparent;
     border: 1px solid #999;
@@ -47,8 +59,9 @@ body{
     padding: 15px 10px;
     border-radius: 4px;
     margin: 10px 0;
+    color: white;
 }
 
-button:hover {
-    background-color: #f0eae9;
+.login-box input::placeholder {
+    color: #ccc;
 }
