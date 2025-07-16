@@ -39,9 +39,6 @@ public class transactionRoutes {
 
             Map<String, Object> model = new HashMap<>();
             model.put("user", user.getUsername());
-            model.put("income", transactionManager.getTotalIncome());
-            model.put("expense", transactionManager.getTotalExpense());
-            model.put("balance", transactionManager.getBalance());
             model.put("transactions", transactions);
 
             return new ModelAndView(model, "dashboard");
