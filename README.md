@@ -2,14 +2,11 @@
 
 PykeR is a Web-Based Personal Finance Application for Everyday Users
 
-</details>
-
 ## Introduction
 
 Managing personal finances is a daily struggle for many people. Even with steady incomes, it's common to feel uncertain about where money has gone by the end of the month. Rising costs of living, unexpected expenses, and limited visibility into spending habits often lead to financial stress and insecurity.
 
 To address these challenges, this project introduces a simple and user-friendly web-based application designed to help users take control of their finances. The main goal is to offer a clear and real-time overview of income, expenses, and balance all in one place. Users can log transactions, categorize them, and monitor their financial habits over time.
-
 
 
 ## Project Set Up Instruction
@@ -65,3 +62,8 @@ To see the tables on the server:
 - Go to the Query Tool or Option + Shift + Q
 - This will return the lists of all users who are signed up: Select * from public.users
 - This will return the lists of all transactions added with the ID of each user: Select * from public.transactions
+
+## Authors
+
+- Ritch Nathan Wijaya (s0594580)
+- Thu Thao Anna Dang (0592272)
