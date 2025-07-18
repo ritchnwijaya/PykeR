@@ -51,7 +51,7 @@ To be able to use a database in our application, we used a free database server 
 To access the database on pgAdmin4, 
 - In pgAdmin, right-click Servers -> register -> Server
 - Go to the General tab and name it PykeR
-- Go to the Connection tab and fill in these informations:
+- Go to the Connection tab and fill in this information:
     - Host Name / Address : dpg-d1gk0n7fte5s738oc6h0-a.oregon-postgres.render.com
     - Port : 5432
     - ⁠Maintenance Database: pykerdb_mpcs
