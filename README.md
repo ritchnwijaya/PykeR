@@ -25,8 +25,8 @@ If you want to run the web-application on your own computer, please follow these
 1. Clone the Repository with HTTPS:
 
 ```bash
-  git clone https://gitlab.rz.htw-berlin.de/s0592272/Pyker_info3.git
-  cd Pyker_info3
+  git clone https://gitlab.rz.htw-berlin.de/s0592272/Pyker_Info3.git
+  cd Pyker_Info3
 ```
 
 2. Open in IntelliJ IDEA
