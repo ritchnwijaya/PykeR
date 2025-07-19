@@ -66,4 +66,4 @@ To see the tables on the server:
 ## Authors
 
 - Ritch Nathan Wijaya (s0594580)
-- Thu Thao Anna Dang (0592272)
+- Thu Thao Anna Dang (s0592272)
