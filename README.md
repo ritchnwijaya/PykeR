@@ -52,11 +52,11 @@ To access the database on pgAdmin4,
 - In pgAdmin, right-click Servers -> register -> Server
 - Go to the General tab and name it PykeR
 - Go to the Connection tab and fill in this information:
-    - Host Name / Address : dpg-d1gk0n7fte5s738oc6h0-a.oregon-postgres.render.com
+    - Host Name / Address : dpg-d1ukv46r433s73esmvc0-a.oregon-postgres.render.com
     - Port : 5432
-    - ⁠Maintenance Database: pykerdb_mpcs
+    - ⁠Maintenance Database: pykerdb_zlo6
     - Username : pykerdb_user
-    - Password : m76Sp5pKMVdA0eZKQZqtTGGZIpcYI51h
+    - Password : 8GWVksaTcQfXQiISQdD73PXU8GoovkHN
 
 To see the tables on the server: 
 - Go to the Query Tool or Option + Shift + Q
