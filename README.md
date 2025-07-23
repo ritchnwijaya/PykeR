@@ -40,6 +40,7 @@ If you want to run the web-application on your own computer, please follow these
 - Locate the MainApp package inside.
 - Go to src -> main -> java -> MainApp -> Main.java
 - Right-click → Run MainApp.main().
+- Go to your local web server (Chrome/Safari) and type http://localhost:4567/signup in the URL and you can start using.
 
 ## Troubleshooting
 If SLF4J warnings appear during startup, they can usually be ignored unless logging is critical to your use case.
