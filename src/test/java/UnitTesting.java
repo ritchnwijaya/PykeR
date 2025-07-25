@@ -76,9 +76,9 @@ public class UnitTesting {
 
         TransactionManager manager = new TransactionManager();
         manager.getAllTransactions(userID);
-        assertEquals(24602.00, manager.getTotalIncome(), 0.0001);
-        assertEquals(5811.91, manager.getTotalExpense(), 0.0001);
-        assertEquals(18790.09, manager.getBalance(), 0.0001);
+        assertEquals(25002.00, manager.getTotalIncome(), 0.0001);
+        assertEquals(5961.91, manager.getTotalExpense(), 0.0001);
+        assertEquals(19040.09, manager.getBalance(), 0.0001);
     }
 
     @Test

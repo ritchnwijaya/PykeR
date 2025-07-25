@@ -34,9 +34,13 @@ public class ChartRoutes {
             int userId = user.getId();
             TransactionManager manager = new TransactionManager();
             List<Transaction> allTransactions = manager.getAllTransactions(userId);
-            List<Transaction> filtered = allTransactions.stream()
-                    .filter(t -> t.getDate().getYear() == DEFAULT_YEAR)
-                    .toList();
+            List<Transaction> filtered = new ArrayList<>();
+
+            for (Transaction t : allTransactions) {
+                if (t.getDate().getYear() == DEFAULT_YEAR) {
+                    filtered.add(t);
+                }
+            }
 
             manager.setTransactions(filtered);
 
