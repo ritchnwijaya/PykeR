@@ -37,7 +37,7 @@ html(lang="en")
                         option(value="2020", selected=selectedYear == "2020") 2020
                     label(for="month") Month
                     select#month(name="month", required)
-                        option(value="none")
+                        option(value="none", selected=selectedMonth == "None") None
                         option(value="January", selected=selectedMonth == "January") January
                         option(value="February", selected=selectedMonth == "February") February
                         option(value="March", selected=selectedMonth == "May") March

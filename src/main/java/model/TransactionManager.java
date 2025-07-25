@@ -4,7 +4,6 @@ import dao.TransactionDAO;
 import java.time.Month;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 public class TransactionManager {
     private List<Transaction> transactions = new ArrayList<>();
@@ -48,23 +47,23 @@ public class TransactionManager {
 
     public List<Transaction> getFilteredTransactions(String category, String year, String month) {
         List<Transaction> filtered = new ArrayList<>();
-        boolean filterByCategory = category != null && !"none".equalsIgnoreCase(category);
-        boolean filterByMonth = month != null && !"none".equalsIgnoreCase(month);
+
+        boolean filterByCategory = !category.equals("none");
+        boolean filterByMonth = !month.equals("none");
 
         for (Transaction t : transactions) {
-            boolean matchesCategory = !filterByCategory || t.getCategory().equalsIgnoreCase(category);
+            boolean matchesCategory = !filterByCategory || t.getCategory().equals(category);
             boolean matchesYear = String.valueOf(t.getDate().getYear()).equals(year);
             boolean matchesMonth = true;
 
             if (filterByMonth) {
-                try {
-                    int monthNumber = month.matches("\\d+")
-                            ? Integer.parseInt(month)
-                            : Month.valueOf(month.toUpperCase(Locale.ENGLISH)).getValue();
-                    matchesMonth = t.getDate().getMonthValue() == monthNumber;
-                } catch (Exception e) {
-                    matchesMonth = false;
+                int monthNumber;
+                if (month.matches("\\d+")) {
+                    monthNumber = Integer.parseInt(month);
+                } else {
+                    monthNumber = Month.valueOf(month.toUpperCase()).getValue();
                 }
+                matchesMonth = t.getDate().getMonthValue() == monthNumber;
             }
 
             if (matchesCategory && matchesYear && matchesMonth) {

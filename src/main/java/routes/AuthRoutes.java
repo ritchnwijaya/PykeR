@@ -18,7 +18,6 @@ public class AuthRoutes {
     private static final String LOGIN_ROUTE = "/login";
     private static final String LOGOUT_ROUTE = "/logout";
     private static final String DASHBOARD_ROUTE = "/dashboardmain";
-
     private static final String SIGNUP_TEMPLATE = "sign_up";
     private static final String LOGIN_TEMPLATE = "login";
 

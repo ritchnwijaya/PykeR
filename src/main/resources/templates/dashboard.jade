@@ -73,7 +73,7 @@ html(lang="en")
                 form(action="/transaction/filter", method="get")
                     label(for="category") Category
                     select#category(name="category", required)
-                        option(value="None", selected=selectedCategory =="None") None
+                        option(value="none", selected=selectedCategory =="All") All
                         option(value="Food", selected=selectedCategory =="Food") Food
                         option(value="Entertainment", selected=selectedCategory =="Entertainment") Entertainment
                         option(value="Groceries", selected=selectedCategory =="Groceries") Groceries
