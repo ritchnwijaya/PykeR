@@ -47,6 +47,9 @@ If you want to run the web-application on your own computer, please follow these
 
 ## Troubleshooting
 If SLF4J warnings appear during startup, they can usually be ignored unless logging is critical to your use case.
+
+## Note
+The free PostgreSQL database used in this project is hosted on Render and is only guaranteed to remain active until 20 August 2025. After this date, the database instance may be automatically deactivated due to inactivity or plan limitations and the web application won't run. If this occurs, a new database server must be created and properly reconnected to the application to ensure full functionality.
     
 ## Access to Database
 
