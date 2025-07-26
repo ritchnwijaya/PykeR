@@ -101,8 +101,8 @@ public class ChartRoutes {
         model.put("income", df.format(manager.getTotalIncome()));
         model.put("expense", df.format(manager.getTotalExpense()));
         model.put("balance", df.format(manager.getBalance()));
-        if (year != null && !year.isEmpty()) model.put("selectedYear", year);
-        model.put("selectedMonth", (month != null && !month.equals("none")) ? month : "-");
+        model.put("selectedYear", year);
+        model.put("selectedMonth", (!month.equals("none")) ? month : "-");
 
         model.put("incomeChartValues", toJsonArrayValues(incomeByMonth, allLabels));
         model.put("expenseChartValues", toJsonArrayValues(expenseByMonth, allLabels));
