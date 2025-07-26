@@ -32,6 +32,7 @@ If you want to run the web-application on your own computer, please follow these
 2. Open in IntelliJ IDEA
 
 - Go to File → Open and select the cloned folder.
+- After cloning this repository, a prompt may appear asking you to enter a personal access token. Please enter this token: sacWt8tBr_1nxUKscT5o
 - Make sure the SDK is set to OpenJDK 17 (File → Project Structure).
 - If you're asked to import the Maven project, click the blue refresh button in the top-right corner of pom.xml to load all dependencies.
 
