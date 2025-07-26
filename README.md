@@ -28,6 +28,8 @@ If you want to run the web-application on your own computer, please follow these
   git clone https://gitlab.rz.htw-berlin.de/s0592272/Pyker_Info3.git
   cd Pyker_Info3
 ```
+- When using terminal to clone, please enter your github username.
+- Enter the token as the password to clone: sacWt8tBr_1nxUKscT5o
 
 2. Open in IntelliJ IDEA
 
