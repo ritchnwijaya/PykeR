@@ -43,17 +43,17 @@ If you want to run the web-application on your own computer, please follow these
 - Locate the MainApp package inside.
 - Go to src -> main -> java -> MainApp -> Main.java
 - Right-click → Run MainApp.main().
-- Go to your local web server (Chrome/Safari) and type http://localhost:4567/signup in the URL and you can start using.
+- Go to your local web server (Chrome/Safari) and type http://localhost:4567/signup in the URL and you can start using PykeR.
 
 ## Troubleshooting
 If SLF4J warnings appear during startup, they can usually be ignored unless logging is critical to your use case.
 
 ## Note
-The free PostgreSQL database used in this project is hosted on Render and is only guaranteed to remain active until 20 August 2025. After this date, the database instance may be automatically deactivated due to inactivity or plan limitations and the web application won't run. If this occurs, a new database server must be created and properly reconnected to the application to ensure full functionality.
+The free PostgreSQL database used in this project is hosted on Render and is only guaranteed to remain active until 20 August 2025. After this date, the database instance may be automatically deactivated due to plan limitations and the web application won't run. If this occurs, a new database server must be created and properly reconnected to the application to ensure full functionality.
     
 ## Access to Database
 
-To be able to use a database in our application, we used a free database server from Render.com that allows us to use it on pgAdmin4. However, it only lasts for a limited period of time. 
+To connect our application to a database, we used a free PostgreSQL database server provided by Render.com, which is compatible with pgAdmin 4. However, this database is only available for a limited time (1 month). 
 
 To access the database on pgAdmin4, 
 - In pgAdmin, right-click Servers -> register -> Server
