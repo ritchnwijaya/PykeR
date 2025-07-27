@@ -50,6 +50,9 @@ If SLF4J warnings appear during startup, they can usually be ignored unless logg
 
 ## Note
 The free PostgreSQL database used in this project is hosted on Render and is only guaranteed to remain active until 20 August 2025. After this date, the database instance may be automatically deactivated due to plan limitations and the web application won't run. If this occurs, a new database server must be created and properly reconnected to the application to ensure full functionality.
+
+## Documentation
+You can find the full documentation for PykeR in the Git repository.
     
 ## Access to Database
 
